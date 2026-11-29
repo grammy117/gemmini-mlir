@@ -1,0 +1,230 @@
+{
+  "schema": "gemmini.combined_chain_arms.v1",
+  "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+  "arms": [
+    {
+      "name": "M_mlsys",
+      "commit": "506ed7422b05aad30f6d597f8f7635224ba22df0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {},
+      "role": "mlsys27/full-model-optimization measured combined-v3 profile",
+      "rtl": true
+    },
+    {
+      "name": "F_frozen",
+      "commit": "7cd030e13360fd0961bd83fa288bd9009ba813df",
+      "tuning": null,
+      "env": {},
+      "role": "gate 3: frozen paper compiler, own tuning",
+      "rtl": false
+    },
+    {
+      "name": "L1_all_off",
+      "commit": "0653ac0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {
+        "SOURCE_CSE": 0,
+        "FUSION": 0,
+        "GROUPS": 0,
+        "WIDE_SHARED": 0,
+        "LITERAL_SHARED": 0,
+        "READOUT_SHARED": 0,
+        "RNE": 0,
+        "ALIGNED_ALLOC": 0,
+        "CONTRACTS": 0,
+        "STATIC_COPIES": 0,
+        "NATIVE_HELPERS": "none"
+      },
+      "role": "gate 1a: every local pass off",
+      "rtl": false
+    },
+    {
+      "name": "L1_shared_flags",
+      "commit": "0653ac0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {
+        "SOURCE_CSE": 0,
+        "FUSION": 0,
+        "GROUPS": 0,
+        "WIDE_SHARED": 1,
+        "LITERAL_SHARED": 1,
+        "READOUT_SHARED": 1,
+        "RNE": 0,
+        "ALIGNED_ALLOC": 0,
+        "CONTRACTS": 0,
+        "STATIC_COPIES": 0,
+        "NATIVE_HELPERS": "none"
+      },
+      "role": "gate 1b: off except grouping sub-flags (inert without GROUPS)",
+      "rtl": false
+    },
+    {
+      "name": "L2_cse",
+      "commit": "0653ac0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {
+        "SOURCE_CSE": 1,
+        "FUSION": 0,
+        "GROUPS": 0,
+        "WIDE_SHARED": 1,
+        "LITERAL_SHARED": 1,
+        "READOUT_SHARED": 1,
+        "RNE": 0,
+        "ALIGNED_ALLOC": 0,
+        "CONTRACTS": 0,
+        "STATIC_COPIES": 0,
+        "NATIVE_HELPERS": "none"
+      },
+      "role": "cumulative ladder",
+      "rtl": true
+    },
+    {
+      "name": "L3_fusion",
+      "commit": "0653ac0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {
+        "SOURCE_CSE": 1,
+        "FUSION": 1,
+        "GROUPS": 0,
+        "WIDE_SHARED": 1,
+        "LITERAL_SHARED": 1,
+        "READOUT_SHARED": 1,
+        "RNE": 0,
+        "ALIGNED_ALLOC": 0,
+        "CONTRACTS": 0,
+        "STATIC_COPIES": 0,
+        "NATIVE_HELPERS": "none"
+      },
+      "role": "cumulative ladder",
+      "rtl": true
+    },
+    {
+      "name": "L4_rne",
+      "commit": "0653ac0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {
+        "SOURCE_CSE": 1,
+        "FUSION": 1,
+        "GROUPS": 0,
+        "WIDE_SHARED": 1,
+        "LITERAL_SHARED": 1,
+        "READOUT_SHARED": 1,
+        "RNE": 1,
+        "ALIGNED_ALLOC": 0,
+        "CONTRACTS": 0,
+        "STATIC_COPIES": 0,
+        "NATIVE_HELPERS": "none"
+      },
+      "role": "cumulative ladder",
+      "rtl": true
+    },
+    {
+      "name": "L5_aligned_alloc",
+      "commit": "0653ac0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {
+        "SOURCE_CSE": 1,
+        "FUSION": 1,
+        "GROUPS": 0,
+        "WIDE_SHARED": 1,
+        "LITERAL_SHARED": 1,
+        "READOUT_SHARED": 1,
+        "RNE": 1,
+        "ALIGNED_ALLOC": 1,
+        "CONTRACTS": 0,
+        "STATIC_COPIES": 0,
+        "NATIVE_HELPERS": "none"
+      },
+      "role": "cumulative ladder",
+      "rtl": true
+    },
+    {
+      "name": "L6_contracts",
+      "commit": "0653ac0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {
+        "SOURCE_CSE": 1,
+        "FUSION": 1,
+        "GROUPS": 0,
+        "WIDE_SHARED": 1,
+        "LITERAL_SHARED": 1,
+        "READOUT_SHARED": 1,
+        "RNE": 1,
+        "ALIGNED_ALLOC": 1,
+        "CONTRACTS": 1,
+        "STATIC_COPIES": 0,
+        "NATIVE_HELPERS": "none"
+      },
+      "role": "cumulative ladder",
+      "rtl": true
+    },
+    {
+      "name": "L7_static_copies",
+      "commit": "0653ac0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {
+        "SOURCE_CSE": 1,
+        "FUSION": 1,
+        "GROUPS": 0,
+        "WIDE_SHARED": 1,
+        "LITERAL_SHARED": 1,
+        "READOUT_SHARED": 1,
+        "RNE": 1,
+        "ALIGNED_ALLOC": 1,
+        "CONTRACTS": 1,
+        "STATIC_COPIES": 1,
+        "NATIVE_HELPERS": "none"
+      },
+      "role": "cumulative ladder",
+      "rtl": true
+    },
+    {
+      "name": "L8_inline_all",
+      "commit": "0653ac0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {
+        "SOURCE_CSE": 1,
+        "FUSION": 1,
+        "GROUPS": 0,
+        "WIDE_SHARED": 1,
+        "LITERAL_SHARED": 1,
+        "READOUT_SHARED": 1,
+        "RNE": 1,
+        "ALIGNED_ALLOC": 1,
+        "CONTRACTS": 1,
+        "STATIC_COPIES": 1,
+        "NATIVE_HELPERS": "inline_all"
+      },
+      "role": "cumulative ladder",
+      "rtl": true
+    },
+    {
+      "name": "L9_groups",
+      "commit": "0653ac0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {
+        "SOURCE_CSE": 1,
+        "FUSION": 1,
+        "GROUPS": 1,
+        "WIDE_SHARED": 1,
+        "LITERAL_SHARED": 1,
+        "READOUT_SHARED": 1,
+        "RNE": 1,
+        "ALIGNED_ALLOC": 1,
+        "CONTRACTS": 1,
+        "STATIC_COPIES": 1,
+        "NATIVE_HELPERS": "inline_all"
+      },
+      "role": "cumulative ladder",
+      "rtl": false
+    },
+    {
+      "name": "C_combined",
+      "commit": "0653ac0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {},
+      "role": "combined branch defaults (optimization.json)",
+      "rtl": true
+    }
+  ]
+}
