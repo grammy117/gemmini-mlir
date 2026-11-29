@@ -10,6 +10,8 @@ import tempfile
 def _identity(source):
     root = Path(__file__).resolve().parents[1]
     digest = hashlib.sha256(source.encode())
+    from .optimization import settings
+    digest.update(json.dumps(settings(),sort_keys=True).encode())
     for path in sorted(root.rglob('*')):
         if path.is_file() and path.suffix in ('.py', '.json', '.yaml'):
             digest.update(path.relative_to(root).as_posix().encode())
@@ -59,6 +61,20 @@ def _compile(source, work):
 
 
 def _mixed(source, work):
+    from .optimization import settings
+    (work/'source-original.mlir').write_text(source)
+    if settings()['pure_tensor_cse']:
+        from .source_cse import optimize_source
+        original_source = source
+        source, report = optimize_source(source)
+        (work/'source-original.mlir').write_text(original_source)
+        (work/'source-optimized.mlir').write_text(source)
+        (work/'source-cse.json').write_text(json.dumps(report,indent=2))
+    if settings()['cluster_shared_products']:
+        from .source_clusters import optimize_source
+        source, report = optimize_source(source)
+        (work/'source-clustered.mlir').write_text(source)
+        (work/'source-clusters.json').write_text(json.dumps(report,indent=2))
     from .host_runtime import DeviceArtifact, lower_whole_program, materialize_combined_llvm_dialect, whole_program_command_buffer
     from .source_groups import source_to_buffer, discover_regions
     from .compiler import compile_buffer

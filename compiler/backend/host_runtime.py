@@ -380,6 +380,15 @@ def lower_whole_program(
         env = dict(os.environ)
         env.update(MERLIN_COMPILER_DRIVER='stock-cli', MERLIN_FUSION_GUARD='0',
             MERLIN_SPLIT_FRESH_DEALLOCS='0', MERLIN_SLICE_UNUSED_ELEMENTWISE_OUTPUT='0')
+        from .optimization import settings
+        # The shared pipeline treats this as a nonempty-string switch, so "0"
+        # would enable it too. Remove an inherited value for the off ablation.
+        if settings()['generalize_before_fusion']:
+            env['MERLIN_GENERALIZE_BEFORE_FUSE'] = '1'
+        else:
+            env.pop('MERLIN_GENERALIZE_BEFORE_FUSE', None)
+        env['MERLIN_STOCK_ALIGNED_ALLOC'] = '1' if settings()['aligned_host_allocations'] else '0'
+        env['MERLIN_STOCK_STATIC_COPIES'] = '1' if settings()['static_host_copies'] else '0'
         if host_optimization == 'bounded_rne_fused':
             # Existing scalar-pipeline alternative: expose named pointwise
             # operations to the ordinary tensor fusion before bufferization.
@@ -460,6 +469,7 @@ def materialize_combined_llvm_dialect(
     """
     import subprocess
     import os
+    import re
     from math import prod
     from merlin.llvmlower.toolchain import clang, llvm_install, mlir_translate
     selected_install = Path(os.environ.get('MERLIN_MLIR_INSTALL', str(Path(__file__).resolve().parents[2] / 'install')))
@@ -518,19 +528,33 @@ def materialize_combined_llvm_dialect(
             raise WholeProgramError('single-module materialization needs LLVM device artifacts')
     linked = work / 'combined.ll'
     run([selected_install / 'bin' / 'llvm-link', '-S', *llvm_inputs, '-o', linked])
+    from .optimization import settings
+    if settings()['scalar_quant_rne']:
+        from .host_quant_rne import rewrite
+        original_native = linked.read_text()
+        selected_native, receipt = rewrite(original_native, result.routed_source.read_text(),
+            host_isa='rv64gc' if '-march=rv64gc' in cflags and '-mabi=lp64d' in cflags else 'unsupported',
+            emit_call_contracts=settings()['host_optimization_contracts'])
+        (work/'before-scalar-quant-rne.ll').write_text(original_native)
+        linked.write_text(selected_native)
+        receipt['implementation_sha256'] = hashlib.sha256(Path(__file__).with_name('host_quant_rne.py').read_bytes()).hexdigest()
+        (work/'scalar-quant-rne.json').write_text(json.dumps(receipt,indent=2))
+    if settings()['host_optimization_contracts']:
+        from .host_contracts import rewrite
+        native,receipt=rewrite(linked.read_text(),result.routed_source.read_text())
+        linked.write_text(native)
+        (work/'host-contracts.json').write_text(json.dumps(receipt,indent=2))
+    from .native_helpers import rewrite as select_native_helpers
+    native,receipt=select_native_helpers(linked.read_text(),entry=symbol,host_entry=entry,policy=settings()['native_helper_policy'])
+    linked.write_text(native)
+    receipt['implementation_sha256']=hashlib.sha256(Path(__file__).with_name('native_helpers.py').read_bytes()).hexdigest()
+    (work/'native-helpers.json').write_text(json.dumps(receipt,indent=2))
     target = Path(output) if output is not None else work / 'combined.mlir'
-    # Whole-program artifacts expose one executable entry. Inline the exact
-    # linked helpers, retaining external runtime declarations as such.
-    import re
+    # The selected helper policy already applies to the exact linked input.
+    # Preserve it through the legacy opt/import path as well.
     inline_input = work / 'inline.ll'
     linked_text = linked.read_text()
-    lines = []
-    for line in linked_text.splitlines():
-        if line.startswith('define ') and ('@' + symbol + '(') not in line:
-            if not line.rstrip().endswith('{'):
-                raise WholeProgramError('unsupported multiline LLVM function header')
-            line = line.rstrip()[:-1] + ' alwaysinline {'
-        lines.append(line)
+    lines = linked_text.splitlines()
     completion_symbol = 'kernel_complete'
     completion_asm = 'fence'
     lines.append('define void @kernel_complete() {\n  call void asm sideeffect \"fence\", \"~{memory}\"()\n  ret void\n}')

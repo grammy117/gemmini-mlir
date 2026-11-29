@@ -397,9 +397,25 @@ def lower_shared_products(ctx, members, *, retention_law=None, single_panel_only
     ):
         return False
     try:
-        index_kernel, epoch_evidence = _epoch_index_kernel(schedule.kernel)
+        from .optimization import settings
+        selected = settings()
+        uniform_readout = selected['shared_readout_epochs'] and len({n for m,k,n in specs}) == 1
+        index_kernel, epoch_evidence = _epoch_index_kernel(schedule.kernel,readout_epochs=uniform_readout)
+        if selected['wide_shared_rhs']:
+            from .shared_rhs_transfers import select_rhs_block_transfers
+            transfers, report = select_rhs_block_transfers(schedule,index_kernel,tuple(n for m,k,n in specs))
+            epoch_evidence['wide_rhs_transfers'] = report
+            if transfers is not None:
+                transfers.revalidate()
+                index_kernel = transfers.kernel
+        readout_configuration = None
+        if uniform_readout:
+            from .shared_readout_configs import select_raw_readout_configuration
+            readout_configuration = select_raw_readout_configuration(index_kernel,specs[0][2])
+            index_kernel = readout_configuration.kernel
+            epoch_evidence['raw_readout_configuration'] = readout_configuration.report
         from merlin.compile.tuning_knobs import knob
-        if knob('SHARED_LITERAL_EPOCHS', default='off', values=('off','on'),
+        if selected['literal_shared_epochs'] or knob('SHARED_LITERAL_EPOCHS', default='off', values=('off','on'),
                 root=Path(__file__).resolve().parent.parent) == 'on':
             index_kernel, literal_evidence = _literal_epoch(index_kernel)
             epoch_evidence['literal_epoch'] = literal_evidence
@@ -419,6 +435,9 @@ def lower_shared_products(ctx, members, *, retention_law=None, single_panel_only
             member = int(instruction.removeprefix('shared_config_rhs_'))
             ctx.current_source_index = members[member].get('attributes',{}).get('merlin.source_op_index')
             ctx.emit(*isa.config_ld(specs[member][2],channel=1))
+            return
+        if instruction == 'shared_raw_readout_config':
+            ctx.emit(isa.FUNCT['config'],bridge.value(arguments['rs1']),bridge.value(arguments['rs2']))
             return
         if instruction.startswith('shared_common_'):
             member, mnemonic = None, instruction[len('shared_common_'):]
@@ -442,13 +461,20 @@ def lower_shared_products(ctx, members, *, retention_law=None, single_panel_only
         elif mnemonic == 'gemmini_compute_preloaded':
             ctx.emit(isa.FUNCT['compute_preloaded'],_pack(fb,a['lhs'],a['rows'],a['depth']),_pack(fb,isa.GARBAGE,a['depth'],columns[member]))
         elif mnemonic == 'gemmini_mvout':
-            store_tile(ctx,row['dst'],a['acc'],a['rows'],a['cols'],n,a['dram_row'],a['dram_col'],attrs)
+            if readout_configuration is not None:
+                from .shared_readout_configs import store_tile as configured_store
+                configured_store(readout_configuration,ctx,row['dst'],a['acc'],a['rows'],a['cols'],
+                    n,a['dram_row'],a['dram_col'],attrs,completion=lambda phase: None)
+            else:
+                store_tile(ctx,row['dst'],a['acc'],a['rows'],a['cols'],n,a['dram_row'],a['dram_col'],attrs)
         else:
             raise ValueError('unsupported checked shared product operation '+mnemonic)
     bridge = FnBuilderIndexAdapter(fb)
     emitted = emit_index_program(index_kernel,bridge,lower)
     emitted['checked_pointer_kernel_sha256'] = schedule.kernel.digest()
     schedule.revalidate()
+    if readout_configuration is not None:
+        readout_configuration.revalidate()
     ctx.fence()
     return {**schedule.realization,'operand_placement':('equal_power_of_two_partitions' if equal_operand_partitions else 'bounded_lhs_private_rhs'), 'emission':emitted,'completion_epochs':epoch_evidence,'kernel_sha256':schedule.kernel.digest(),
             'scope':'checked shared full-K effects; independent execution and A/B cycles required'}

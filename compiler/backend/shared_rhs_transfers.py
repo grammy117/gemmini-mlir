@@ -79,12 +79,18 @@ def _same_stream(left, right):
 
 def _codecs(n):
     identity=sha256(repr(sorted(REFERENCE_FILES.items())).encode()).hexdigest()
-    law=TileLoadAddressLaw(isa.DIM,isa.DIM,64,1,n,isa.DIM,
-        'selected-gemmini-software-block-mvin:'+identity)
+    # A shared-LHS group has a private, independently pitched RHS per member.
+    pitches=({RHS:n} if type(n) is int else
+        {f'shared_member{i}_gemmini_mvin_weight':width for i,width in enumerate(n)})
+    if any(type(width) is not int or width<=0 for width in pitches.values()):
+        raise ValueError('RHS pitches must be positive static integers')
     def project(call):
-        if call.instr!=RHS:return None
+        if call.instr not in pitches:return None
+        pitch=pitches[call.instr]
+        law=TileLoadAddressLaw(isa.DIM,isa.DIM,64,1,pitch,isa.DIM,
+            'selected-gemmini-software-block-mvin:'+identity)
         a=dict(call.args)
-        return TileLoadMapping('rhs','spad',a['dram_row']*n+a['dram_col'],
+        return TileLoadMapping('rhs:'+call.instr,'spad',a['dram_row']*pitch+a['dram_col'],
             a['addr'],a['rows'],a['cols'],law)
     def encode(call,columns):
         return replace(call,args=tuple((k,Const(columns) if k=='cols' else v)
@@ -104,7 +110,7 @@ class SharedRHSTransfers:
     original: object
     source_kernel: object
     kernel: object
-    n: int
+    n: int | tuple[int, ...]
     report: dict
     implementation_sha256: str
 
