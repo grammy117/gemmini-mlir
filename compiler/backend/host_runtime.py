@@ -555,6 +555,18 @@ def materialize_combined_llvm_dialect(
     inline_input = work / 'inline.ll'
     linked_text = linked.read_text()
     lines = linked_text.splitlines()
+    if settings()['native_helper_policy'] == 'none':
+        # Policy none leaves combined.ll unchanged and keeps the original
+        # materializer contract for the optional opt/import path: every
+        # non-entry helper of the single-entry executable is always-inline.
+        legacy = []
+        for line in lines:
+            if line.startswith('define ') and ('@' + symbol + '(') not in line:
+                if not line.rstrip().endswith('{'):
+                    raise WholeProgramError('unsupported multiline LLVM function header')
+                line = line.rstrip()[:-1] + ' alwaysinline {'
+            legacy.append(line)
+        lines = legacy
     completion_symbol = 'kernel_complete'
     completion_asm = 'fence'
     lines.append('define void @kernel_complete() {\n  call void asm sideeffect \"fence\", \"~{memory}\"()\n  ret void\n}')
