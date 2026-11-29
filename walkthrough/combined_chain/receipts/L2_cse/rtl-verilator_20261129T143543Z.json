@@ -1,0 +1,45 @@
+{
+  "argv": [
+    "/scratch/grammy/blast/merlin-tvm-tuning/out/build/baselines/tvm-gemmini/pinned-rtl/chipyard/sims/verilator/simulator-chipyard.harness-GemminiRocketConfig",
+    "+permissive",
+    "+max-cycles=6000000",
+    "+loadmem=/scratch/grammy/combined-chain-bench-20261129/variants/L2_cse/verilator_20261129T143543Z/attention_block.elf",
+    "+permissive-off",
+    "/scratch/grammy/combined-chain-bench-20261129/variants/L2_cse/verilator_20261129T143543Z/attention_block.elf"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "wall_seconds": 673.0984266009182,
+  "log": {
+    "path": "/scratch/grammy/combined-chain-bench-20261129/variants/L2_cse/verilator_20261129T143543Z/verilator.log",
+    "bytes": 5065,
+    "sha256": "94a225d7793de2e20476bc0cc235f2d362b1097ac13bec02de6d72c94c2eace8"
+  },
+  "comparison": {
+    "complete_output": true,
+    "observed_elements": 256,
+    "max_abs_error": 0.0,
+    "exact_bits": true,
+    "within_tolerance": true
+  },
+  "harness_finish": true,
+  "block_cycles": 1624250,
+  "passed": true,
+  "status": "passed",
+  "simulator": {
+    "path": "/scratch/grammy/blast/merlin-tvm-tuning/out/build/baselines/tvm-gemmini/pinned-rtl/chipyard/sims/verilator/simulator-chipyard.harness-GemminiRocketConfig",
+    "bytes": 15819288,
+    "sha256": "a37f42b6d2f3413881faf154a94eaffaedf8d65b800e667200f523570d30d0d7"
+  },
+  "elf": {
+    "path": "/scratch/grammy/combined-chain-bench-20261129/variants/L2_cse/verilator_20261129T143543Z/attention_block.elf",
+    "bytes": 168104,
+    "sha256": "3bc2e957351877ab5e11ba80145616c007e67ef174177a9801878c2795a52f04"
+  },
+  "reference": {
+    "path": "/scratch/grammy/combined-chain-bench-20261129/variants/L2_cse/capture/golden.npy",
+    "bytes": 1152,
+    "sha256": "7848cca7940c4b7c4c0b3e74d7eef46c6dcb63a500545c23edf639029f13888e"
+  },
+  "measurement_scope": "mcycle around complete kernel_entry; excludes boot, allocator reset and output printing"
+}

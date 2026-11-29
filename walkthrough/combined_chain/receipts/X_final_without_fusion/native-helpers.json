@@ -1,0 +1,269 @@
+{
+  "schema": "gemmini.native_helpers.v1",
+  "entry": "kernel_entry",
+  "host_entry": "forward",
+  "policy": "inline_all",
+  "helpers": [
+    {
+      "symbol": "forward",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_0.2",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_1.6",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_2.18",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_3.22",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_4.26",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_5.30",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_6.34",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_7.38",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_8.42",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_9.46",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_10.10",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_11.14",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "dealloc_helper",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_forward",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_0",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_0",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_1",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_1",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_10",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_10",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_11",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_11",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_2",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_2",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_3",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_3",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_4",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_4",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_5",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_5",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_6",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_6",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_7",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_7",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_8",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_8",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_9",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_9",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_0_kernel",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_1_kernel",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_2_kernel",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_3_kernel",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    }
+  ],
+  "source_sha256": "02eec75de782b9567421310bde67b273be4ed590bfedece3068d564231a7e3d8",
+  "output_sha256": "232e68c48c1f81e99f7b0b515d82c91cbe8f15e08aff57a0a1914cd2ffcd1704",
+  "implementation_sha256": "c52dec5d85e1e0380800ffb197474880b5ac010c23879334dfa362a62a3677cd"
+}

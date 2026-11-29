@@ -1,0 +1,12 @@
+{
+  "name": "F_frozen",
+  "compiler": "/scratch/grammy/combined-chain-bench-20261129/compilers/7cd030e13360-own",
+  "capture": "/scratch/grammy/blast/gemmini-mlir-combined/walkthrough/three_block_optimization/capture",
+  "scalar_codegen_level": 3,
+  "source_cse": null,
+  "fusion": null,
+  "groups": null,
+  "rne": null,
+  "compiler_settings": null,
+  "environment": {}
+}

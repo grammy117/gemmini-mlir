@@ -1,0 +1,7 @@
+{
+  "output_sha256": "9d7cbf0d3effd7c27d6cabde3f7e0614af758b30c1048377d87ca58f510b535c",
+  "regions": [],
+  "rewrites": 0,
+  "schema": "merlin.host_pointwise_fusion.v1",
+  "source_sha256": "9d7cbf0d3effd7c27d6cabde3f7e0614af758b30c1048377d87ca58f510b535c"
+}

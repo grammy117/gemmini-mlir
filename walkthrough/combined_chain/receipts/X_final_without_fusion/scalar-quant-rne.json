@@ -1,0 +1,132 @@
+{
+  "schema": "gemmini.scalar_bounded_quant_rne.v1",
+  "routes": [
+    {
+      "integer_dtype": "i8",
+      "bounds": [
+        -128,
+        127
+      ],
+      "source_form": "owned roundevenf -> ordered compare/select clamp -> fptosi",
+      "closed_intermediates": 5,
+      "rounding": "explicit RNE"
+    },
+    {
+      "integer_dtype": "i8",
+      "bounds": [
+        -128,
+        127
+      ],
+      "source_form": "owned roundevenf -> ordered compare/select clamp -> fptosi",
+      "closed_intermediates": 5,
+      "rounding": "explicit RNE"
+    },
+    {
+      "integer_dtype": "i8",
+      "bounds": [
+        -128,
+        127
+      ],
+      "source_form": "owned roundevenf -> ordered compare/select clamp -> fptosi",
+      "closed_intermediates": 5,
+      "rounding": "explicit RNE"
+    },
+    {
+      "integer_dtype": "i8",
+      "bounds": [
+        -128,
+        127
+      ],
+      "source_form": "owned roundevenf -> ordered compare/select clamp -> fptosi",
+      "closed_intermediates": 5,
+      "rounding": "explicit RNE"
+    },
+    {
+      "integer_dtype": "i8",
+      "bounds": [
+        -128,
+        127
+      ],
+      "source_form": "owned roundevenf -> ordered compare/select clamp -> fptosi",
+      "closed_intermediates": 5,
+      "rounding": "explicit RNE"
+    },
+    {
+      "integer_dtype": "i8",
+      "bounds": [
+        -128,
+        127
+      ],
+      "source_form": "owned roundevenf -> ordered compare/select clamp -> fptosi",
+      "closed_intermediates": 5,
+      "rounding": "explicit RNE"
+    },
+    {
+      "integer_dtype": "i8",
+      "bounds": [
+        -128,
+        127
+      ],
+      "source_form": "owned roundevenf -> ordered compare/select clamp -> fptosi",
+      "closed_intermediates": 5,
+      "rounding": "explicit RNE"
+    },
+    {
+      "integer_dtype": "i8",
+      "bounds": [
+        -128,
+        127
+      ],
+      "source_form": "owned roundevenf -> ordered compare/select clamp -> fptosi",
+      "closed_intermediates": 5,
+      "rounding": "explicit RNE"
+    },
+    {
+      "integer_dtype": "i8",
+      "bounds": [
+        -128,
+        127
+      ],
+      "source_form": "owned roundevenf -> ordered compare/select clamp -> fptosi",
+      "closed_intermediates": 5,
+      "rounding": "explicit RNE"
+    },
+    {
+      "integer_dtype": "i8",
+      "bounds": [
+        -128,
+        127
+      ],
+      "source_form": "owned roundevenf -> ordered compare/select clamp -> fptosi",
+      "closed_intermediates": 5,
+      "rounding": "explicit RNE"
+    },
+    {
+      "integer_dtype": "i8",
+      "bounds": [
+        -128,
+        127
+      ],
+      "source_form": "owned roundevenf -> ordered compare/select clamp -> fptosi",
+      "closed_intermediates": 5,
+      "rounding": "explicit RNE"
+    },
+    {
+      "integer_dtype": "i8",
+      "bounds": [
+        -128,
+        127
+      ],
+      "source_form": "owned roundevenf -> ordered compare/select clamp -> fptosi",
+      "closed_intermediates": 5,
+      "rounding": "explicit RNE"
+    }
+  ],
+  "source_sha256": "004ce737fc1446f69081717cfe2d834c65b716d81bbab654addeb1a7856d20b4",
+  "routed_source_sha256": "7f4edab831f4e2e7cfa497f75c7afde7f22ddafca4da30c679254ac510bbbd9e",
+  "host_isa": "rv64gc",
+  "refusals": {},
+  "contract": "defined scalar f32-to-signed-int results; explicit ties-even; NaN fptosi is poison",
+  "output_sha256": "09a6561f97c99f644d3210abb0ce10c6f8162a05ff41b0ec140333d28b6c50af",
+  "implementation_sha256": "10f05db92b890d8cbe6b5699d05f56a63d81153751d343bc91cf3bf8cbcabde6"
+}

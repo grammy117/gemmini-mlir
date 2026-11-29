@@ -1,0 +1,46 @@
+{
+  "schema": "gemmini.host_llvm_contracts.v1",
+  "allocators": [
+    "aligned_alloc"
+  ],
+  "math": [
+    {
+      "symbol": "rsqrtf",
+      "added": [
+        "nounwind",
+        "willreturn"
+      ]
+    },
+    {
+      "symbol": "powf",
+      "added": [
+        "nounwind",
+        "willreturn"
+      ]
+    },
+    {
+      "symbol": "cosf",
+      "added": [
+        "nounwind",
+        "willreturn"
+      ]
+    },
+    {
+      "symbol": "sinf",
+      "added": [
+        "nounwind",
+        "willreturn"
+      ]
+    },
+    {
+      "symbol": "expf",
+      "added": [
+        "nounwind",
+        "willreturn"
+      ]
+    }
+  ],
+  "source_sha256": "09a6561f97c99f644d3210abb0ce10c6f8162a05ff41b0ec140333d28b6c50af",
+  "routed_source_sha256": "7f4edab831f4e2e7cfa497f75c7afde7f22ddafca4da30c679254ac510bbbd9e",
+  "output_sha256": "02eec75de782b9567421310bde67b273be4ed590bfedece3068d564231a7e3d8"
+}

@@ -1,0 +1,306 @@
+{
+  "schema": "submission.whole_program.v1",
+  "device_regions": [
+    {
+      "symbol": "merlin_device_group_0",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": false,
+      "code_identity": "7f58117e9ab71d548620dabf7fd2faa868290a5c1ad33c7c47870a913a07cb2e",
+      "source_ordinals": [
+        74,
+        75,
+        76,
+        82,
+        83,
+        84,
+        90,
+        91,
+        92
+      ],
+      "source_sha256": "c0d0529cc015fc7912bb1a6c7cf4ee885ddf1fe893142195e5fdb05032999c47",
+      "placement": "device",
+      "reason": "{\"form\": \"independent_raw_shared_ssa_products\", \"members\": 3, \"result_boundary\": \"all original raw results\", \"library_source_proposals\": [{\"schema\": \"merlin.shared_input_group.v1\", \"source_ir_sha256\": \"3595c65cdbff147f9241642e60f1a8c3fa0a340835e5f01cf2d9ca6b9067170b\", \"source_op_indices\": [36, 37, 38, 39, 40, 41, 42, 43, 44], \"contraction_ordinals\": [38, 41, 44], \"m\": 8, \"k\": 32, \"widths\": [32, 32, 32], \"source_semantics\": \"immutable tensor SSA; separate zero-seeded signed modular contractions\", \"result_boundary\": \"every original contraction result and later epilogue remains independent\", \"authority\": \"source proposal only; physical ownership and actual target effects remain required\"}]}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<32x32xi8>",
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>",
+        "tensor<8x32xi32>",
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_1",
+      "kernel_symbol": "merlin_device_group_1_kernel",
+      "kernel_reused": false,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        72,
+        73,
+        385
+      ],
+      "source_sha256": "5d7b6ee9e03b61ade15a137a52aa56121d8d4fdd5bc53d801c1d326c566f3560",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_2",
+      "kernel_symbol": "merlin_device_group_2_kernel",
+      "kernel_reused": false,
+      "code_identity": "eb40d3d2b8724264b4cb5e3f523c371bf7852ac69fab7b22511d0527d93c1a06",
+      "source_ordinals": [
+        462,
+        463,
+        464,
+        470,
+        471,
+        472
+      ],
+      "source_sha256": "c1795ef0ddb0c33865dbec8d54fa59cdc3354fba24027bb6e2e1bcf06c100d30",
+      "placement": "device",
+      "reason": "{\"form\": \"independent_raw_shared_ssa_products\", \"members\": 2, \"result_boundary\": \"all original raw results\", \"library_source_proposals\": [{\"schema\": \"merlin.shared_input_group.v1\", \"source_ir_sha256\": \"3595c65cdbff147f9241642e60f1a8c3fa0a340835e5f01cf2d9ca6b9067170b\", \"source_op_indices\": [273, 274, 275, 276, 277, 278], \"contraction_ordinals\": [275, 278], \"m\": 8, \"k\": 32, \"widths\": [64, 64], \"source_semantics\": \"immutable tensor SSA; separate zero-seeded signed modular contractions\", \"result_boundary\": \"every original contraction result and later epilogue remains independent\", \"authority\": \"source proposal only; physical ownership and actual target effects remain required\"}]}",
+      "input_types": [
+        "tensor<32x64xi8>",
+        "tensor<32x64xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x64xi32>",
+        "tensor<8x64xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_3",
+      "kernel_symbol": "merlin_device_group_3_kernel",
+      "kernel_reused": false,
+      "code_identity": "441ea0ab6399db3918b68b2e04270409fb5a742eef0accd37ab80cdf8ddbfa23",
+      "source_ordinals": [
+        72,
+        73,
+        545
+      ],
+      "source_sha256": "d219f9d03dfe2dc48a85f8c14b9f31ad90f2e17cc3d9c5386c9bb9ffec40dfed",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<64x32xi8>",
+        "tensor<8x64xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_4",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7f58117e9ab71d548620dabf7fd2faa868290a5c1ad33c7c47870a913a07cb2e",
+      "source_ordinals": [
+        621,
+        622,
+        623,
+        629,
+        630,
+        631,
+        637,
+        638,
+        639
+      ],
+      "source_sha256": "2dc7050c86f893f7f94fa3c957733b1caa1ddeb8662ebcf35322e2ac0710a40a",
+      "placement": "device",
+      "reason": "{\"form\": \"independent_raw_shared_ssa_products\", \"members\": 3, \"result_boundary\": \"all original raw results\", \"library_source_proposals\": [{\"schema\": \"merlin.shared_input_group.v1\", \"source_ir_sha256\": \"3595c65cdbff147f9241642e60f1a8c3fa0a340835e5f01cf2d9ca6b9067170b\", \"source_op_indices\": [349, 350, 351, 352, 353, 354, 355, 356, 357], \"contraction_ordinals\": [351, 354, 357], \"m\": 8, \"k\": 32, \"widths\": [32, 32, 32], \"source_semantics\": \"immutable tensor SSA; separate zero-seeded signed modular contractions\", \"result_boundary\": \"every original contraction result and later epilogue remains independent\", \"authority\": \"source proposal only; physical ownership and actual target effects remain required\"}]}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<32x32xi8>",
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>",
+        "tensor<8x32xi32>",
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_5",
+      "kernel_symbol": "merlin_device_group_1_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        72,
+        73,
+        876
+      ],
+      "source_sha256": "9f06cf5a23e06007c607650e892061c3280647e83dea536a8e8c945573081867",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_6",
+      "kernel_symbol": "merlin_device_group_2_kernel",
+      "kernel_reused": true,
+      "code_identity": "eb40d3d2b8724264b4cb5e3f523c371bf7852ac69fab7b22511d0527d93c1a06",
+      "source_ordinals": [
+        952,
+        953,
+        954,
+        960,
+        961,
+        962
+      ],
+      "source_sha256": "49e6a402e1100f0bb65b6b78c5d0ff79b3249e5d8b4cbe91694ff74de8696784",
+      "placement": "device",
+      "reason": "{\"form\": \"independent_raw_shared_ssa_products\", \"members\": 2, \"result_boundary\": \"all original raw results\", \"library_source_proposals\": [{\"schema\": \"merlin.shared_input_group.v1\", \"source_ir_sha256\": \"3595c65cdbff147f9241642e60f1a8c3fa0a340835e5f01cf2d9ca6b9067170b\", \"source_op_indices\": [553, 554, 555, 556, 557, 558], \"contraction_ordinals\": [555, 558], \"m\": 8, \"k\": 32, \"widths\": [64, 64], \"source_semantics\": \"immutable tensor SSA; separate zero-seeded signed modular contractions\", \"result_boundary\": \"every original contraction result and later epilogue remains independent\", \"authority\": \"source proposal only; physical ownership and actual target effects remain required\"}]}",
+      "input_types": [
+        "tensor<32x64xi8>",
+        "tensor<32x64xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x64xi32>",
+        "tensor<8x64xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_7",
+      "kernel_symbol": "merlin_device_group_3_kernel",
+      "kernel_reused": true,
+      "code_identity": "441ea0ab6399db3918b68b2e04270409fb5a742eef0accd37ab80cdf8ddbfa23",
+      "source_ordinals": [
+        72,
+        73,
+        1033
+      ],
+      "source_sha256": "3ef11f0f849fb2d57ffe291c2f33577d57f7c427e8e4c03d01142c552a75567c",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<64x32xi8>",
+        "tensor<8x64xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_8",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7f58117e9ab71d548620dabf7fd2faa868290a5c1ad33c7c47870a913a07cb2e",
+      "source_ordinals": [
+        1109,
+        1110,
+        1111,
+        1117,
+        1118,
+        1119,
+        1125,
+        1126,
+        1127
+      ],
+      "source_sha256": "b899677e141fefd173a0939a7effd90cd56279217b449d6aea94ff5694614c0c",
+      "placement": "device",
+      "reason": "{\"form\": \"independent_raw_shared_ssa_products\", \"members\": 3, \"result_boundary\": \"all original raw results\", \"library_source_proposals\": [{\"schema\": \"merlin.shared_input_group.v1\", \"source_ir_sha256\": \"3595c65cdbff147f9241642e60f1a8c3fa0a340835e5f01cf2d9ca6b9067170b\", \"source_op_indices\": [627, 628, 629, 630, 631, 632, 633, 634, 635], \"contraction_ordinals\": [629, 632, 635], \"m\": 8, \"k\": 32, \"widths\": [32, 32, 32], \"source_semantics\": \"immutable tensor SSA; separate zero-seeded signed modular contractions\", \"result_boundary\": \"every original contraction result and later epilogue remains independent\", \"authority\": \"source proposal only; physical ownership and actual target effects remain required\"}]}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<32x32xi8>",
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>",
+        "tensor<8x32xi32>",
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_9",
+      "kernel_symbol": "merlin_device_group_1_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        72,
+        73,
+        1364
+      ],
+      "source_sha256": "3a3a331244463eed43f510347cfccf0592100ad94e6cba2253a4e979578ab061",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_10",
+      "kernel_symbol": "merlin_device_group_2_kernel",
+      "kernel_reused": true,
+      "code_identity": "eb40d3d2b8724264b4cb5e3f523c371bf7852ac69fab7b22511d0527d93c1a06",
+      "source_ordinals": [
+        1440,
+        1441,
+        1442,
+        1448,
+        1449,
+        1450
+      ],
+      "source_sha256": "c4f4a27d7ded33d201622a8a256ad3f84f290a3bf666da6db1b3ed7b39cf9093",
+      "placement": "device",
+      "reason": "{\"form\": \"independent_raw_shared_ssa_products\", \"members\": 2, \"result_boundary\": \"all original raw results\", \"library_source_proposals\": [{\"schema\": \"merlin.shared_input_group.v1\", \"source_ir_sha256\": \"3595c65cdbff147f9241642e60f1a8c3fa0a340835e5f01cf2d9ca6b9067170b\", \"source_op_indices\": [831, 832, 833, 834, 835, 836], \"contraction_ordinals\": [833, 836], \"m\": 8, \"k\": 32, \"widths\": [64, 64], \"source_semantics\": \"immutable tensor SSA; separate zero-seeded signed modular contractions\", \"result_boundary\": \"every original contraction result and later epilogue remains independent\", \"authority\": \"source proposal only; physical ownership and actual target effects remain required\"}]}",
+      "input_types": [
+        "tensor<32x64xi8>",
+        "tensor<32x64xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x64xi32>",
+        "tensor<8x64xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_11",
+      "kernel_symbol": "merlin_device_group_3_kernel",
+      "kernel_reused": true,
+      "code_identity": "441ea0ab6399db3918b68b2e04270409fb5a742eef0accd37ab80cdf8ddbfa23",
+      "source_ordinals": [
+        72,
+        73,
+        1521
+      ],
+      "source_sha256": "0c589ba3f27190c2cf3f0101234f95ca8bb4cc52124fbd85165d44ece8c41ed6",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<64x32xi8>",
+        "tensor<8x64xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    }
+  ],
+  "source_sha256": "4c338e8b33cc6b7f05c45861efbf23a214d157554ede019e213bda98bfe6d3f6",
+  "static_boundary_bytes": 62208,
+  "host_policy": "Merlin shared host codegen; floating contractions are hardware unsupported",
+  "measured_host_cycles": null
+}

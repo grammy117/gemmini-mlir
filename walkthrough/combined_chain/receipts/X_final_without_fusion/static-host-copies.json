@@ -1,0 +1,394 @@
+{
+  "schema": "gemmini.static_host_copies.v1",
+  "copies": [
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    },
+    {
+      "shape": [
+        1,
+        2,
+        8,
+        8
+      ],
+      "element_type": "f32",
+      "source_root": "memref.alloc",
+      "destination_root": "memref.alloc",
+      "proof": "distinct fresh/global allocation roots; same static domain and element representation"
+    }
+  ],
+  "refusals": {
+    "already_contiguous": 18
+  },
+  "source_sha256": "b69cdef28dd25fd6b4a4ef438bf09f9c3c7f7b9afa5ac2b69cc327006a978fe6",
+  "output_sha256": "930a233c91cd303bb27ca75be0e09a54111b400f9b235cb8024bd48b58305e1b"
+}

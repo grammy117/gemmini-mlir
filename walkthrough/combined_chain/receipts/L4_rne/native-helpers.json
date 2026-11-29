@@ -1,0 +1,10 @@
+{
+  "schema": "gemmini.native_helpers.v1",
+  "entry": "kernel_entry",
+  "host_entry": "forward",
+  "policy": "none",
+  "helpers": [],
+  "source_sha256": "7135f9157b833761a023171d168ea1ca8a6ee171093129049cf41eb016f2eebf",
+  "output_sha256": "7135f9157b833761a023171d168ea1ca8a6ee171093129049cf41eb016f2eebf",
+  "implementation_sha256": "c52dec5d85e1e0380800ffb197474880b5ac010c23879334dfa362a62a3677cd"
+}

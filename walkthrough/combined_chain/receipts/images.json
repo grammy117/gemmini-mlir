@@ -1,0 +1,100 @@
+{
+  "C_combined": {
+    "loadable_image_sha256": "176f6dd1477b592008f9f18698cf4942931387ae4d98aea85f4a8ec424ce1962",
+    "combined_ll_sha256": "c5bfa0c598473aa32e6e4447090117c4b7e837ac9a7c9f0b7388399d012d10e8",
+    "elf_bytes": 168704,
+    "device_calls": 12,
+    "spike_exact_bits": true
+  },
+  "F_frozen": {
+    "loadable_image_sha256": "c0db7e5e8570c9e92b0016dcaf6a39b7caafbf51a19aea5c4a86f35e9cd21ba9",
+    "combined_ll_sha256": "1185b508029ad67aea7ccf6bc0202fef39a78ccf2b0b08f2cdc9714024fb4112",
+    "elf_bytes": 196696,
+    "device_calls": 21,
+    "spike_exact_bits": true
+  },
+  "L1_all_off": {
+    "loadable_image_sha256": "c0db7e5e8570c9e92b0016dcaf6a39b7caafbf51a19aea5c4a86f35e9cd21ba9",
+    "combined_ll_sha256": "1185b508029ad67aea7ccf6bc0202fef39a78ccf2b0b08f2cdc9714024fb4112",
+    "elf_bytes": 196696,
+    "device_calls": 21,
+    "spike_exact_bits": true
+  },
+  "L1_shared_flags": {
+    "loadable_image_sha256": "c0db7e5e8570c9e92b0016dcaf6a39b7caafbf51a19aea5c4a86f35e9cd21ba9",
+    "combined_ll_sha256": "1185b508029ad67aea7ccf6bc0202fef39a78ccf2b0b08f2cdc9714024fb4112",
+    "elf_bytes": 196696,
+    "device_calls": 21,
+    "spike_exact_bits": true
+  },
+  "L2_cse": {
+    "loadable_image_sha256": "5d3db6a427c422837169045132fb0d0c15c3482cf1a55c2c544595c57233ef62",
+    "combined_ll_sha256": "df5faca7aecf7d016ff1a6c39d645f5a5d2d4b2b6d1449d24abe6091b580fb8d",
+    "elf_bytes": 168024,
+    "device_calls": 21,
+    "spike_exact_bits": true
+  },
+  "L3_fusion": {
+    "loadable_image_sha256": "46b892586f232ae8d343f9aae02e1d30ba05a799d321406187b14208afa628f4",
+    "combined_ll_sha256": "c12d12d9ed360b6d16ecb7907a0a659ff43663ecf252edd031377d7d536c145c",
+    "elf_bytes": 155736,
+    "device_calls": 21,
+    "spike_exact_bits": true
+  },
+  "L4_rne": {
+    "loadable_image_sha256": "c43b65c904f2b9e43b5506a5d26bdf5a6ee845d0752ccf2d1e05637bcadd6f16",
+    "combined_ll_sha256": "7135f9157b833761a023171d168ea1ca8a6ee171093129049cf41eb016f2eebf",
+    "elf_bytes": 151584,
+    "device_calls": 21,
+    "spike_exact_bits": true
+  },
+  "L5_aligned_alloc": {
+    "loadable_image_sha256": "d078a17586732dfe958c5f796edbee8794a91187ce7f185fd8e75c7e3f33e386",
+    "combined_ll_sha256": "00293f5f7e3bec28203414c719aa65cc36d21811c682a2a5dcf9805ee370a426",
+    "elf_bytes": 159720,
+    "device_calls": 21,
+    "spike_exact_bits": true
+  },
+  "L6_contracts": {
+    "loadable_image_sha256": "5862a7dfa84fd121c3cf2087a85058c921d0a80a2b12014c797817aaaa1ab17a",
+    "combined_ll_sha256": "0852327918065ae9550119372f5c2e12be95b0211683de88ec1ca01f6803ce5a",
+    "elf_bytes": 159720,
+    "device_calls": 21,
+    "spike_exact_bits": true
+  },
+  "L7_static_copies": {
+    "loadable_image_sha256": "3ba395acbe22708da7e0879918d6ce155e1c0b5f6172afc163794d574738d606",
+    "combined_ll_sha256": "c61c6d172b30ea0f024c1905d4ae996cd8137795d929d093f5a65fc6cc67725c",
+    "elf_bytes": 171552,
+    "device_calls": 21,
+    "spike_exact_bits": true
+  },
+  "L8_inline_all": {
+    "loadable_image_sha256": "0812155822e78f14320f175dfd4eaf131a5b45273f74a536f4e6cf4124b140dd",
+    "combined_ll_sha256": "700c1a133744f1576136c668e515fc63e597c538d2d56640e2f47764012451fc",
+    "elf_bytes": 168704,
+    "device_calls": 21,
+    "spike_exact_bits": true
+  },
+  "L9_groups": {
+    "loadable_image_sha256": "176f6dd1477b592008f9f18698cf4942931387ae4d98aea85f4a8ec424ce1962",
+    "combined_ll_sha256": "c5bfa0c598473aa32e6e4447090117c4b7e837ac9a7c9f0b7388399d012d10e8",
+    "elf_bytes": 168704,
+    "device_calls": 12,
+    "spike_exact_bits": true
+  },
+  "M_mlsys": {
+    "loadable_image_sha256": "c0db7e5e8570c9e92b0016dcaf6a39b7caafbf51a19aea5c4a86f35e9cd21ba9",
+    "combined_ll_sha256": "1185b508029ad67aea7ccf6bc0202fef39a78ccf2b0b08f2cdc9714024fb4112",
+    "elf_bytes": 196696,
+    "device_calls": 21,
+    "spike_exact_bits": true
+  },
+  "X_final_without_fusion": {
+    "loadable_image_sha256": "6ffd53bfb48460f7eac3b9b95c90eaf34fe19e4613c452a3217f276a2fb2bceb",
+    "combined_ll_sha256": "232e68c48c1f81e99f7b0b515d82c91cbe8f15e08aff57a0a1914cd2ffcd1704",
+    "elf_bytes": 176896,
+    "device_calls": 12,
+    "spike_exact_bits": true
+  }
+}

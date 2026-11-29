@@ -1,0 +1,450 @@
+{
+  "schema": "submission.whole_program.v1",
+  "device_regions": [
+    {
+      "symbol": "merlin_device_group_0",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": false,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        73,
+        74,
+        75
+      ],
+      "source_sha256": "b3bff9a93d33355d1fc320c2e26d3647de60f6be24cd7cce364ee1111c9b7e41",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_1",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        125,
+        126,
+        127
+      ],
+      "source_sha256": "995a9eadbfc7d7ef74931b777ee2c026e2f1e6fe06d188bb4b051766365e0081",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_2",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        177,
+        178,
+        179
+      ],
+      "source_sha256": "ec93281cc4c0387358fcb8ad4b66dc383af7bd721af972f0469cc201388d9ab2",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_3",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        503,
+        504,
+        505
+      ],
+      "source_sha256": "55f581ddc0e80db88bdfa3af8b9fe85334c6e86c8f8cf5aca92dfe77a984ec26",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_4",
+      "kernel_symbol": "merlin_device_group_4_kernel",
+      "kernel_reused": false,
+      "code_identity": "7a273992e0bc17b68eb0e58399f200bcff09cae8e9210a01ed019a2e5446404a",
+      "source_ordinals": [
+        589,
+        590,
+        591
+      ],
+      "source_sha256": "2d9f1a2c3d1921ca6cbeff2d77afee9f377f0dba7973a422579d24cdd497e3fa",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x64xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x64xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_5",
+      "kernel_symbol": "merlin_device_group_4_kernel",
+      "kernel_reused": true,
+      "code_identity": "7a273992e0bc17b68eb0e58399f200bcff09cae8e9210a01ed019a2e5446404a",
+      "source_ordinals": [
+        648,
+        649,
+        650
+      ],
+      "source_sha256": "80e841238d93997349d9627d81d18c30ddf7f43462e5f8e1917a8702382dcf70",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x64xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x64xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_6",
+      "kernel_symbol": "merlin_device_group_6_kernel",
+      "kernel_reused": false,
+      "code_identity": "441ea0ab6399db3918b68b2e04270409fb5a742eef0accd37ab80cdf8ddbfa23",
+      "source_ordinals": [
+        699,
+        700,
+        701
+      ],
+      "source_sha256": "bb6fc7616cfa51bf6a5cc8f32eace7ff7bafa1bb7fff0f3d28d5309615f1a6d6",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<64x32xi8>",
+        "tensor<8x64xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_7",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        785,
+        786,
+        787
+      ],
+      "source_sha256": "8f67d85491b339462e91e3ac4e26220981d10f4247134a7d00042f1434f755c9",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_8",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        837,
+        838,
+        839
+      ],
+      "source_sha256": "04226ba2cd1274873045318e58c95387ef1e85a8fc2e9e7076ebc5ba109b8bb3",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_9",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        889,
+        890,
+        891
+      ],
+      "source_sha256": "2602a7922acee62483fa7241637e205e40b1171caed4e49d4511a13b7fbe8e4e",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_10",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        1215,
+        1216,
+        1217
+      ],
+      "source_sha256": "d8b8c0f3de4ff75c3b1fffbe2cc7ad9a0800cb8a9100e7feb1d56b8030ba9f28",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_11",
+      "kernel_symbol": "merlin_device_group_4_kernel",
+      "kernel_reused": true,
+      "code_identity": "7a273992e0bc17b68eb0e58399f200bcff09cae8e9210a01ed019a2e5446404a",
+      "source_ordinals": [
+        1301,
+        1302,
+        1303
+      ],
+      "source_sha256": "91f09f4e25ddae1c00ced2a928e6e017b678e6dda4d1064944407a026d3aced9",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x64xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x64xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_12",
+      "kernel_symbol": "merlin_device_group_4_kernel",
+      "kernel_reused": true,
+      "code_identity": "7a273992e0bc17b68eb0e58399f200bcff09cae8e9210a01ed019a2e5446404a",
+      "source_ordinals": [
+        1360,
+        1361,
+        1362
+      ],
+      "source_sha256": "511e05c6dbd02224a326e398826101e4554c7ebdb214ba241eab6180e855b32b",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x64xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x64xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_13",
+      "kernel_symbol": "merlin_device_group_6_kernel",
+      "kernel_reused": true,
+      "code_identity": "441ea0ab6399db3918b68b2e04270409fb5a742eef0accd37ab80cdf8ddbfa23",
+      "source_ordinals": [
+        1411,
+        1412,
+        1413
+      ],
+      "source_sha256": "e869419f4b7b229b420385eaf82901d0b4ab41ea540d2aeef6ca86da8039b4a3",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<64x32xi8>",
+        "tensor<8x64xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_14",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        1497,
+        1498,
+        1499
+      ],
+      "source_sha256": "acaf8af80d02d3aeed65dfffec4d919e388db926de5a07831ba61bec6b624c3b",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_15",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        1549,
+        1550,
+        1551
+      ],
+      "source_sha256": "b3234860e36bafb04ea51058e1150d7a8633f4b4c4cb1711c6b4205e832af65f",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_16",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        1601,
+        1602,
+        1603
+      ],
+      "source_sha256": "f0bc881c395acba6b35a958d27cf88e05d31fe4ed184eee142d5a21e11247ac0",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_17",
+      "kernel_symbol": "merlin_device_group_0_kernel",
+      "kernel_reused": true,
+      "code_identity": "7abe7068d2bf0677112470673f7406dc13a44df093867698d66ddf0e50fbad17",
+      "source_ordinals": [
+        1927,
+        1928,
+        1929
+      ],
+      "source_sha256": "a72ea9d7d493dc2707792a1b3fe949130e911a0d89a3f0b8542eb93888106304",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x32xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_18",
+      "kernel_symbol": "merlin_device_group_4_kernel",
+      "kernel_reused": true,
+      "code_identity": "7a273992e0bc17b68eb0e58399f200bcff09cae8e9210a01ed019a2e5446404a",
+      "source_ordinals": [
+        2013,
+        2014,
+        2015
+      ],
+      "source_sha256": "d0d4b2fb3ca97efe9d54828ab3cd02030843fa9891400b5257a84e5da464e213",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x64xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x64xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_19",
+      "kernel_symbol": "merlin_device_group_4_kernel",
+      "kernel_reused": true,
+      "code_identity": "7a273992e0bc17b68eb0e58399f200bcff09cae8e9210a01ed019a2e5446404a",
+      "source_ordinals": [
+        2072,
+        2073,
+        2074
+      ],
+      "source_sha256": "699f1828558051288f76d24a27c09cc79597715f6434c4ce4b444c6d065256ff",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<32x64xi8>",
+        "tensor<8x32xi8>"
+      ],
+      "output_types": [
+        "tensor<8x64xi32>"
+      ]
+    },
+    {
+      "symbol": "merlin_device_group_20",
+      "kernel_symbol": "merlin_device_group_6_kernel",
+      "kernel_reused": true,
+      "code_identity": "441ea0ab6399db3918b68b2e04270409fb5a742eef0accd37ab80cdf8ddbfa23",
+      "source_ordinals": [
+        2123,
+        2124,
+        2125
+      ],
+      "source_sha256": "5bb86ac83f365719e17d50a58745f21f10b57016377e7f3cbeb3e5dc46c6e847",
+      "placement": "device",
+      "reason": "{\"schema\": \"output_fusion_v1\", \"cut\": \"bare\", \"stages\": [], \"refusals\": [{\"cut\": \"pool\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"requant\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}, {\"cut\": \"accumulator\", \"code\": \"source_unread\", \"reason\": \"the chain after the contraction does not end in a quantize\"}], \"proof\": {}}",
+      "input_types": [
+        "tensor<64x32xi8>",
+        "tensor<8x64xi8>"
+      ],
+      "output_types": [
+        "tensor<8x32xi32>"
+      ]
+    }
+  ],
+  "source_sha256": "ea4b9bfc8af8700e24b494f0f109abc2fce27a842eb5237fa4a19866069a28ed",
+  "static_boundary_bytes": 64512,
+  "host_policy": "Merlin shared host codegen; floating contractions are hardware unsupported",
+  "measured_host_cycles": null
+}

@@ -225,6 +225,16 @@
       "env": {},
       "role": "combined branch defaults (optimization.json)",
       "rtl": true
+    },
+    {
+      "name": "X_final_without_fusion",
+      "commit": "0653ac0",
+      "tuning": "experiment/full-model-optimization/combined-v3.tuning.json",
+      "env": {
+        "FUSION": 0
+      },
+      "role": "leave-one-out: combined defaults with generalize-before-fusion disabled",
+      "rtl": true
     }
   ]
 }

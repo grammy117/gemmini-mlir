@@ -1,0 +1,12 @@
+{
+  "name": "M_mlsys",
+  "compiler": "/scratch/grammy/combined-chain-bench-20261129/compilers/506ed7422b05-93d8ecb956e4",
+  "capture": "/scratch/grammy/blast/gemmini-mlir-combined/walkthrough/three_block_optimization/capture",
+  "scalar_codegen_level": 3,
+  "source_cse": null,
+  "fusion": null,
+  "groups": null,
+  "rne": null,
+  "compiler_settings": null,
+  "environment": {}
+}

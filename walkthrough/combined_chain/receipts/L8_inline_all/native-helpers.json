@@ -1,0 +1,425 @@
+{
+  "schema": "gemmini.native_helpers.v1",
+  "entry": "kernel_entry",
+  "host_entry": "forward",
+  "policy": "inline_all",
+  "helpers": [
+    {
+      "symbol": "forward",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_0.2",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_1.6",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_2.50",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_3.58",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_4.62",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_5.66",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_6.70",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_7.74",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_8.78",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_9.82",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_10.10",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_11.14",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_12.18",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_13.22",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_14.26",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_15.30",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_16.34",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_17.38",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_18.42",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_19.46",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_20.54",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "dealloc_helper",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_forward",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_0",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_0",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_1",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_1",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_10",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_10",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_11",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_11",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_12",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_12",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_13",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_13",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_14",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_14",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_15",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_15",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_16",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_16",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_17",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_17",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_18",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_18",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_19",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_19",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_2",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_2",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_20",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_20",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_3",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_3",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_4",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_4",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_5",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_5",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_6",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_6",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_7",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_7",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_8",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_8",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_9",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "_mlir_ciface_merlin_device_group_9",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_0_kernel",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_4_kernel",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    },
+    {
+      "symbol": "merlin_device_group_6_kernel",
+      "internal": true,
+      "alwaysinline": true,
+      "inline_refusal": null
+    }
+  ],
+  "source_sha256": "c61c6d172b30ea0f024c1905d4ae996cd8137795d929d093f5a65fc6cc67725c",
+  "output_sha256": "700c1a133744f1576136c668e515fc63e597c538d2d56640e2f47764012451fc",
+  "implementation_sha256": "c52dec5d85e1e0380800ffb197474880b5ac010c23879334dfa362a62a3677cd"
+}

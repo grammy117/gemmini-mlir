@@ -1,0 +1,199 @@
+{
+  "schema": "optimized.shared_product_clusters.v1",
+  "clusters": [
+    {
+      "members": 3,
+      "shared": "lhs",
+      "shapes": [
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ],
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ],
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ]
+      ],
+      "proof": "same SSA operand, dominating inputs, pure crossed operations, exact cloned zero seeds"
+    },
+    {
+      "members": 2,
+      "shared": "lhs",
+      "shapes": [
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            64
+          ]
+        ],
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            64
+          ]
+        ]
+      ],
+      "proof": "same SSA operand, dominating inputs, pure crossed operations, exact cloned zero seeds"
+    },
+    {
+      "members": 3,
+      "shared": "lhs",
+      "shapes": [
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ],
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ],
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ]
+      ],
+      "proof": "same SSA operand, dominating inputs, pure crossed operations, exact cloned zero seeds"
+    },
+    {
+      "members": 2,
+      "shared": "lhs",
+      "shapes": [
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            64
+          ]
+        ],
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            64
+          ]
+        ]
+      ],
+      "proof": "same SSA operand, dominating inputs, pure crossed operations, exact cloned zero seeds"
+    },
+    {
+      "members": 3,
+      "shared": "lhs",
+      "shapes": [
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ],
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ],
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            32
+          ]
+        ]
+      ],
+      "proof": "same SSA operand, dominating inputs, pure crossed operations, exact cloned zero seeds"
+    },
+    {
+      "members": 2,
+      "shared": "lhs",
+      "shapes": [
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            64
+          ]
+        ],
+        [
+          [
+            8,
+            32
+          ],
+          [
+            32,
+            64
+          ]
+        ]
+      ],
+      "proof": "same SSA operand, dominating inputs, pure crossed operations, exact cloned zero seeds"
+    }
+  ],
+  "source_sha256": "0fcab6e2bfe57c54db87005162a8d44b1269ae900c0951bf38c3c708b5fcee44",
+  "output_sha256": "4c338e8b33cc6b7f05c45861efbf23a214d157554ede019e213bda98bfe6d3f6"
+}

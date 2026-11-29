@@ -1,0 +1,38 @@
+{
+  "name": "L3_fusion",
+  "compiler": "/scratch/grammy/combined-chain-bench-20261129/compilers/0653ac0ac51e-93d8ecb956e4",
+  "capture": "/scratch/grammy/blast/gemmini-mlir-combined/walkthrough/three_block_optimization/capture",
+  "scalar_codegen_level": 3,
+  "source_cse": null,
+  "fusion": null,
+  "groups": null,
+  "rne": null,
+  "compiler_settings": {
+    "schema": "gemmini.general_optimizations.v1",
+    "pure_tensor_cse": true,
+    "cluster_shared_products": true,
+    "wide_shared_rhs": true,
+    "literal_shared_epochs": true,
+    "shared_readout_epochs": true,
+    "generalize_before_fusion": true,
+    "scalar_quant_rne": true,
+    "host_optimization_contracts": true,
+    "static_host_copies": true,
+    "aligned_host_allocations": true,
+    "native_optimization_level": 3,
+    "native_helper_policy": "inline_all"
+  },
+  "environment": {
+    "GEMMINI_OPT_SOURCE_CSE": "1",
+    "GEMMINI_OPT_FUSION": "1",
+    "GEMMINI_OPT_GROUPS": "0",
+    "GEMMINI_OPT_WIDE_SHARED": "1",
+    "GEMMINI_OPT_LITERAL_SHARED": "1",
+    "GEMMINI_OPT_READOUT_SHARED": "1",
+    "GEMMINI_OPT_RNE": "0",
+    "GEMMINI_OPT_ALIGNED_ALLOC": "0",
+    "GEMMINI_OPT_CONTRACTS": "0",
+    "GEMMINI_OPT_STATIC_COPIES": "0",
+    "GEMMINI_OPT_NATIVE_HELPERS": "none"
+  }
+}

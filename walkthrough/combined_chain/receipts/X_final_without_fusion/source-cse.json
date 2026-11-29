@@ -1,0 +1,12 @@
+{
+  "schema": "optimized.pure_tensor_cse.v1",
+  "rewrites": {
+    "arith.constant": 106,
+    "linalg.generic": 100,
+    "tensor.collapse_shape": 9,
+    "tensor.expand_shape": 24,
+    "tensor.splat": 92
+  },
+  "source_sha256": "ea4b9bfc8af8700e24b494f0f109abc2fce27a842eb5237fa4a19866069a28ed",
+  "output_sha256": "0fcab6e2bfe57c54db87005162a8d44b1269ae900c0951bf38c3c708b5fcee44"
+}
