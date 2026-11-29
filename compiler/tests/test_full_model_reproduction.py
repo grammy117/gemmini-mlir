@@ -12,7 +12,7 @@ TOOLS = ROOT / 'compiler/benchmarks/full_models'
 def invoke(script, *args):
     return subprocess.run([sys.executable, str(TOOLS/script), *map(str,args)],capture_output=True,text=True)
 
-@pytest.mark.parametrize('profile',['full-v1','combined-v3'])
+@pytest.mark.parametrize('profile',['full-v1','combined-v3','transformer-v1'])
 def test_measured_profile_exact_and_fresh(tmp_path,profile):
     destination=tmp_path/'compiler'
     result=invoke('prepare_profile.py',profile,'--output',destination)

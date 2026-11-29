@@ -18,6 +18,16 @@
       "digest_algorithm": "SHA256(json.dumps(sorted [{path,sha256}], sort_keys=True), default separators)",
       "files": 1279,
       "source_commit": "506ed7422b05aad30f6d597f8f7635224ba22df0"
+    },
+    "transformer-v1": {
+      "description": "combined-v3 device tuning plus the decoder-chain host and grouping optimizations (compiler/optimization.json defaults)",
+      "base_profile": "combined-v3",
+      "inventory": "transformer-v1.sources.json",
+      "tuning": "combined-v3.tuning.json",
+      "source_tree_sha256": "5cd66a040410818aa174f32cd55aee58b58156d57015038507621faca7f9bc1e",
+      "digest_algorithm": "SHA256(json.dumps(sorted [{path,sha256}], sort_keys=True), default separators)",
+      "files": 1303,
+      "source_commit": "0653ac0ac51e56e18aeb91b94a769be2195276b5"
     }
   }
 }

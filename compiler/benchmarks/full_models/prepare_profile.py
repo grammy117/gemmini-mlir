@@ -1,13 +1,14 @@
 """Export an exact measured compiler configuration into a fresh directory."""
 import argparse, hashlib, io, json, subprocess, tarfile
 from pathlib import Path
-p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('profile', choices=['full-v1','combined-v3'])
-p.add_argument('--output',type=Path,required=True)
-a=p.parse_args()
 repo=Path(__file__).resolve().parents[3]
 metadata=repo/'experiment/full-model-optimization'
-profile=json.loads((metadata/'profiles.json').read_text())['profiles'][a.profile]
+profiles=json.loads((metadata/'profiles.json').read_text())['profiles']
+p=argparse.ArgumentParser(description=__doc__)
+p.add_argument('profile', choices=sorted(profiles))
+p.add_argument('--output',type=Path,required=True)
+a=p.parse_args()
+profile=profiles[a.profile]
 output=a.output.resolve()
 if output.exists(): raise ValueError('output must be fresh')
 raw=subprocess.check_output(['git','-C',str(repo),'archive',profile['source_commit'],'compiler'])
