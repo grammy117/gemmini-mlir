@@ -12,6 +12,8 @@ This branch, `work/full-model-optimization-plus-transformer`, takes the compiler
 
 The mlsys device-scheduling changes are inert on this workload: its executable is byte-identical to the frozen paper compiler's. Every cycle of the difference therefore comes from the ported optimizations. The section [Optimizations](#optimizations) explains each one: what changed, where it sits in the stack, why it is legal, what it transforms, and how far it generalizes.
 
+**Which ones belong in Merlin core.** Four of the ported passes don't depend on Gemmini or on how this particular compiler emits its IR: pure-tensor CSE (1), static strided-copy lowering (6), and the pair aligned allocation plus call contracts (4 + 5). CSE and the copy lowering can't add work. The pair joins them after one fix: today aligned allocation can lose, because the arena binder doesn't accept `aligned_alloc`. Bounded RNE (3) and helper inlining (7) need an explicit policy, because their gains depend on the host ISA and the build shape. Generalize-before-fusion (2) costs cycles. Shared-product scheduling (8b) is Gemmini-specific. See [Which optimizations belong in Merlin core](#which-optimizations-belong-in-merlin-core).
+
 | Compiler | Profile | Compiler tree digest | Three-block cycles | Device calls | ELF bytes |
 |---|---|---|---:|---:|---:|
 | mlsys27 `506ed74` | `combined-v3` | `fcd2d9a6…` | 1,957,734 | 21 | 196,696 |
@@ -138,6 +140,105 @@ Every optimization is selected in [`compiler/optimization.json`](compiler/optimi
 
 With every Boolean override set to `0` and `GEMMINI_OPT_NATIVE_HELPERS=none`, the compiler reproduces the mlsys executable byte for byte.
 
+## Which optimizations belong in Merlin core
+
+**The question.** Merlin's ownership rule (its `AGENT.md` and `CLAUDE.md`) puts any transform that can be selected independently of the accelerator in Merlin. Target facts, device schedules and instruction selection stay in the target's out-of-tree (OOT) repository, of which this compiler is one. This section reads "regardless of the backend or agent" as follows: the pass stays correct and profitable whatever OOT compiler, written by whichever agent, produced the device side, and it does not rely on how this compiler happens to spell its IR.
+
+**What "guaranteed" can mean.** One workload measured once guarantees nothing elsewhere. The tests below are about mechanism instead:
+
+1. **No accelerator facts.** The pass reads no device facts, schedules or OOT modules. It runs on IR that every Merlin route produces: tensor SSA, bufferized memrefs or host LLVM.
+2. **No reliance on this compiler's spelling.** Its benefit doesn't depend on an IR form that only this compiler emits, or on a defect in this compiler. A matcher keyed on one spelling is still safe elsewhere, but it may never fire.
+3. **Can't add work.** When it fires, it only removes dynamic work or adds true facts. It doesn't recompute values, give up another optimization or bet on inlining. Second-order costs, such as code size and longer live ranges, are named below.
+
+A pass that passes all three never makes the host do more work. How much it saves still depends on the input.
+
+| # | Optimization | Layer | 1. No accelerator facts | 2. Spelling-independent | 3. Can't add work | Verdict |
+|---|---|---|---|---|---|---|
+| 1 | Pure-tensor CSE | tensor SSA | yes | yes | yes (live ranges) | **Core, default on** |
+| 6 | Static strided copies | bufferized memref | yes | yes | yes (code size) | **Core, default on** |
+| 4 + 5 | `aligned_alloc` + call contracts | memref→LLVM; LLVM declarations | yes | yes | only after the arena-binder fix | **Core, default on after one fix** |
+| 3 | Bounded RNE | linked LLVM | yes, but host-ISA-specific | no: one quantizer spelling | yes, when it fires | Core already has the mechanism; host ISA is an explicit policy |
+| 7 | Helper inlining | linked LLVM | yes | no: single-entry executable | no | The bug-fix lesson goes to core; inlining stays a policy |
+| 2 | Generalize before fusion | host tensor IR | yes, but the sign depends on what the backend offloads | no: depends on which ops arrive as named ops | no (measured +7.16%) | Already a core flag; leave it off |
+| 8a | Shared-product clustering | tensor SSA | legality yes; payoff needs a shared-operand schedule | no: uses Gemmini's contraction discovery | no | Legality check could move; the decision stays in the OOT |
+| 8b | Shared-product schedules | device schedule IR | no | — | — | **Stays in the OOT** |
+
+**Where each one lives today.** "Core" means `src/merlin` on the local Merlin branch `mlsys27/megaphase` (`e47c4fd16`). Local `main` (`e45205bf9`) lacks `tensor_provenance_cse`, `host_pointwise_fusion` and `stock_cli`. The bundled `compiler/compiler_library/merlin` matches megaphase in every related module checked (`late_quant_rne`, `copy_expand`, `tensor_provenance_cse`, `host_pointwise_fusion`, `arena_bind`, `ciface_inline`, `pipeline`), except `stock_cli.py`. A third Merlin branch, `mlsys27/full-model-optimization`, also carries the opt-in `post_round_clamp` that step 3 compares against.
+
+Two core gates matter for promotion. `check_no_regex.py` rejects `import re` in core library code, and `check_no_target_name.py` rejects target-name literals such as `gemmini`. Every ported pass's receipt schema starts with `gemmini.`, except the two source passes (`optimized.*`).
+
+| # | Already in Merlin core | Where the port lives | Blocks a move to core as written |
+|---|---|---|---|
+| 1 | `tensor_provenance_cse` merges duplicate views, copies, transposes and casts (megaphase only) | OOT `source_cse.py`, which imports those helpers and adds the elementwise `linalg.generic` rule | nothing in the gates; needs independent shape tests |
+| 6 | `copy_expand` (`expand_memref_copy`, main and megaphase): default off, Python-runner route only, rewrites *every* static copy | OOT `host_copies.py`, wired in through the bundled `stock_cli.py` | the bundled `stock_cli.py` imports `backend.host_copies`, so core would import the OOT; schema `gemmini.static_host_copies.v1` |
+| 4 | not present; `arena_bind` matches only `@malloc(i64 N)` | bundled `stock_cli.py` only | `import re` in that `stock_cli.py` |
+| 5 | not present | OOT `host_contracts.py` | `import re`; schema `gemmini.host_llvm_contracts.v1` |
+| 3 | `late_quant_rne` has `host_isa` ∈ {`portable`, `rv64gc`} and a `combine_clamp` mode that emits the same `fmax.s`/`fmin.s`/`fcvt.w.s … rne` sequence | OOT `host_quant_rne.py`, which imports core helpers and duplicates the rewrite behind a different guard | duplicate implementation; schema `gemmini.scalar_bounded_quant_rne.v1` |
+| 7 | `ciface_inline` marks for inlining only C-interface implementations whose flattened argument count exceeds a limit (default 256) | OOT `native_helpers.py` | `import re`; schema `gemmini.native_helpers.v1` |
+| 2 | `MERLIN_GENERALIZE_BEFORE_FUSE` in `pipeline.py`; identity-domain fusion in `host_pointwise_fusion.fuse_live_pointwise` (megaphase) | OOT sets the variable in `host_runtime.py` | — |
+| 8a | not present | OOT `source_clusters.py`, which imports `_contraction_plans`, `_raw_operands` and `_zero` from the OOT's `source_groups`, `source_shared_groups` and `frontend` | tied to Gemmini region discovery |
+
+### Core, default on
+
+**1. Pure-tensor CSE.** It runs on captured tensor MLIR before any routing decision, and imports only xDSL and core `tensor_provenance_cse`.
+
+- **Can't add work.** It deletes whole operations and adds none. The second-order cost is that a merged value stays live until its last consumer, which can raise peak memory. Peak memory wasn't measured here; allocation sites fell from 127 to 83 and dynamic heap allocations from 81 to 61.
+- **The gain depends on the frontend, not the backend.** The work it removes here is mainly RoPE tables that model2MLIR recomputed in 12 places, and Q, K and V quantizing one activation three times; the benchmark doesn't split the 17% between them. A frontend that already shares that work gains nothing and loses nothing.
+- **Why stock `cse` doesn't already do it.** Every captured op carries its own `prov.*` attributes, and an attribute-exact CSE treats such ops as different. The host pipeline's `cse` also runs after extraction, when the duplicates already sit in separate host subgraphs. This pass ignores and merges `prov.*` attributes and nothing else.
+- **Effect on backends.** Region discovery now sees one quantization feeding three products instead of three private copies. A backend that wants a private copy inside each device group must duplicate a multi-consumer pure producer itself. That is a backend capability, and Gemmini's grouping (8) uses the shared form.
+- **To promote.** Fold the elementwise-generic rule into `deduplicate_tensor_preparation`, call it before device extraction on the core route, and add the independent shape and tail cases that Merlin's generalization rule requires. Two cleanups belong with it: `_eligible` checks the attribute set twice, and `_pure_body` hard-codes `arith.extsi` and `linalg.index` because the pinned xDSL lacks `Pure` on them.
+
+**6. Static strided-copy lowering.** It runs on bufferized host memrefs and reads no target facts.
+
+- **Can't add work.** Each rewritten copy replaces a call to MLIR's rank-generic `memrefCopy` walker with a typed load/store loop. Core's `copy_expand` documentation measured that walker at about 79 retired instructions per element.
+- **Second-order cost.** Code size grows, by 11,832 bytes here (159,720 → 171,552). On a model with many distinct strided copies that becomes instruction-cache pressure.
+- **Core already has the mechanism, with a broader rule.** `copy_expand` is a default-off feature on the Python-runner route. It turns *every* static copy into `linalg.copy` and relies on bufferization producing disjoint buffers. The OOT version is narrower: it rewrites only strided copies, leaves contiguous ones on `memcpy`, and proves the two allocation roots are distinct. The narrower rule is the one that can't add work, because a scalar loop is not guaranteed to beat `memcpy` on a large contiguous block.
+- **To promote.** Keep one core implementation with the OOT's selection rule and root proof, spliced at the stock-CLI loop boundary and on by default. The bundled `stock_cli.py` currently imports the OOT module, which reverses Merlin's dependency direction.
+
+**4 + 5. Aligned allocation and call contracts, as a pair.** Both are host-only and accelerator-free. (4) is an upstream lowering option, and (5) only edits declarations.
+
+- **(5) alone adds true facts and nothing else,** but without the allocation provenance from (4) those facts change nothing. The source branch measured that directly.
+- **(4) can still lose today.** It trades arena binding for provenance. Core `arena_bind._parse_malloc` matches only `call ptr @malloc(i64 N)`, so the 20 arena-bound sites (6,976 bytes) went back to the heap. Here the trade is a net win (-11.57%). On a model with many more static temporaries, the lost arena could outweigh the alias-analysis gain.
+- **The fix.** Teaching the binder the two-argument `aligned_alloc(i64 A, i64 N)` form ([follow-up 2](#follow-ups-ranked-by-evidence)) removes the trade, and the pair then passes all three tests. The runtime must provide C11 `aligned_alloc`, and the route should refuse when it doesn't.
+- **Where (5) belongs.** The fact that does the work is `nounwind willreturn` on `rsqrtf`, a non-standard libm name about which LLVM infers nothing. In core it belongs where the host lowering declares compiler-owned math functions, at declaration time, not in a post-link text rewrite. The allocator `noalias` facts duplicate LLVM's own inference except under `-fno-builtin`.
+- **To promote.** Rewrite both without `re`, parsing the pipeline string and the LLVM declarations structurally, and rename the receipt schemas.
+
+### Core mechanism, explicit policy
+
+**3. Bounded RNE.** It is independent of the accelerator but specific to the host ISA. It is therefore not backend-independent in the sense that matters for host code.
+
+- **Host ISA.** It emits RV64 F-extension inline asm and refuses any `host_isa` other than `rv64gc`. On a host whose LLVM backend already lowers round-to-even inline, the gain shrinks or disappears.
+- **One spelling.** It matches a `roundevenf` call, then two ordered compare/select clamps at exactly the full integer range, then `fptosi`. A frontend or OOT that clamps before rounding, uses the `llvm.roundeven` intrinsic or uses other bounds will not match. The pass then changes nothing, which is safe but gains nothing.
+- **When it fires,** it can't add work and is bit-exact.
+- **Core already has it.** Core `late_quant_rne` (main and megaphase) contains this rewrite. It also has a `portable` mode, which substitutes the `llvm.roundeven.f32` intrinsic and keeps the clamps. The OOT pass imports core helpers and duplicates the rewrite behind a different guard: it accepts linked whole-program LLVM and checks ownership against the routed source.
+- **To promote.** Widen core's guard to accept that input and delete the OOT copy. Keep the ISA choice explicit, with `portable` for hosts that have no qualified instruction sequence.
+
+**7. Native helper inlining.** Split it in two.
+
+- **The lesson is generic.** The frozen materializer requested inlining on `inline.ll`, a file read only by an `opt` stage that is absent here, so the request silently never took effect. Apply link-time policy to the IR that is actually compiled, and record a missing tool as a skipped stage, not as success. That holds for any route that hands work to an optional tool.
+- **The policy is not guaranteed.** `inline_all` beat `inline_adapters` by 0.25% here, but it also left eight constant `powf` calls unfolded, because the freestanding entry is `no-builtins`. Forced inlining also grows code on larger models, and it assumes the single-entry `kernel_entry` executable.
+- **The conservative candidate is `internalize`.** It gives LLVM's own cost model the whole program without forcing any inlining. It was not measured separately here.
+- **To promote.** Rewrite without `re`, and decide whether it extends or replaces core `ciface_inline`.
+
+### Do not make default
+
+**2. Generalize before fusion.** The switch is already in core (`MERLIN_GENERALIZE_BEFORE_FUSE`); the OOT only sets it.
+
+- **It can add work.** It lets upstream fusion recompute RoPE and mask work inside reductions, which cost 7.16% here.
+- **The sign depends on the backend.** The cost lands in the attention contractions. They are FP32 in this capture and Gemmini takes only the int8 projections, so they stay on the host. A backend that also offloads attention would not pay it; one that leaves more contractions on the host would pay more.
+- **The core candidate is identity-domain fusion.** `host_pointwise_fusion.fuse_live_pointwise` fuses a producer into a consumer only when both have the same domain. That removes buffers without recomputation, so it passes test 3 by construction. It has not been measured on this chain ([follow-up 1](#follow-ups-ranked-by-evidence)).
+- **In this branch** the knob is `generalize_before_fusion` in `compiler/optimization.json`. Turning it off is the measured best (984,250 cycles); it stays on only to keep the port faithful.
+
+**8. Shared-product grouping.** The device half (8b) stays in the OOT. Scratchpad row disjointness, 16×16 tiles, `CONFIG_ST` words and the `single_panel` limit of 4×4 tiles are all Gemmini facts.
+
+- **The clustering half (8a) proves legality with generic tensor-SSA reasoning:** the same SSA operand, inputs that dominate, only pure operations crossed, and private zero seeds. However, the pass gets its contraction discovery from Gemmini's region code.
+- **Its payoff depends entirely on the backend** having a shared-operand schedule. Without one it is just a reorder, which can lengthen live ranges. The source branch saw it regress at an early checkpoint; here it gained 0.69%.
+- **What core could offer** is an analysis: find sibling contractions that share an SSA operand, and move them together when that is legal. Whether to cluster stays with the backend's cost model.
+
+### What the percentages mean elsewhere
+
+The ladder's percentages belong to this workload. Device work is about 0.6% of its runtime, so host savings make up almost the entire result. On a model where device time dominates, the same host savings are a smaller fraction of the total, even when they remove the same work. The core candidates above remove that work on any backend; how much it is worth has to be measured per workload.
+
 ## Optimizations
 
 ### 1. Pure-tensor CSE before device extraction
@@ -185,6 +286,8 @@ Measured effect: 1,957,734 → 1,624,250 cycles (-333,484, -17.03%).
 - **Limits.** It works within one block and between barriers; it covers all-parallel generics only (no reductions); it matches only SSA identity (it can't prove that two loads of equal weights are equal); and the destination must be `tensor.empty`.
 - **Extensions.** Reductions with identical iteration order could be admitted, as could dominance-based matching across blocks.
 
+**Merlin core.** Candidate, default on: fold it into core `tensor_provenance_cse`. See [Which optimizations belong in Merlin core](#which-optimizations-belong-in-merlin-core).
+
 ### 2. Generalize named operations before elementwise fusion
 
 **What was modified.** [`compiler/backend/host_runtime.py`](compiler/backend/host_runtime.py) sets `MERLIN_GENERALIZE_BEFORE_FUSE=1` for the stock-CLI host lowering. When the flag is disabled it removes any inherited value: Merlin tests for a non-empty string, so `"0"` would still enable it. The existing switch in the bundled `merlin/llvmlower/pipeline.py` swaps two upstream passes.
@@ -225,6 +328,8 @@ The source branch credited this step jointly with CSE. Measured separately, CSE 
 - **Better policy.** Fuse only when producer and consumer enumerate the same domain exactly once, never into a consumer with reduction or broadcast dimensions the producer lacks. That keeps the buffer savings without recomputation. Merlin's own `host_pointwise_fusion.fuse_live_pointwise` implements this identity-domain rule, and an upstream `ControlFusionFn` could express it.
 - **Limit.** Pipelines whose transform schedules match *named* ops, for example a vectorization schedule keyed on `linalg.matmul`, must not generalize first. Merlin's pipeline refuses to move generalization across a transform interpreter. Here every contraction has already been extracted to the device, so the host has no such schedule.
 
+**Merlin core.** The switch is already a core flag; don't make it default. The core candidate is identity-domain fusion. See [Which optimizations belong in Merlin core](#which-optimizations-belong-in-merlin-core).
+
 ### 3. Bounded scalar RNE quantization
 
 **What was modified.** New pass [`compiler/backend/host_quant_rne.py`](compiler/backend/host_quant_rne.py) (`rewrite`). It is applied in `materialize_combined_llvm_dialect()` ([`host_runtime.py`](compiler/backend/host_runtime.py)) to the linked `combined.ll`, before contracts and helper policy. The input is saved as `before-scalar-quant-rne.ll` and a route receipt is written.
@@ -264,6 +369,8 @@ Measured effect: 1,639,267 → 1,449,383 cycles (-189,884, -11.58%).
 - **Direct extensions.** Unsigned destinations (`fcvt.wu.s`), f64 sources, and non-full-range integral bounds, which stay legal with the same commutation argument. Vector forms such as RVV `vfcvt` with a static `frm`, or AArch64 `fcvtns`, could follow.
 - **Upstream.** mlsys27 Merlin's opt-in `post_round_clamp` recognizes the same chains (12/12 on this input). However, its guard requires host-only LLVM from before device linking, and it keeps the float clamps.
 
+**Merlin core.** Core `late_quant_rne` already carries this rewrite behind an explicit `host_isa` policy. Widen its guard rather than keep a second copy; the gain is specific to the host ISA. See [Which optimizations belong in Merlin core](#which-optimizations-belong-in-merlin-core).
+
 ### 4. Aligned host allocation
 
 **What was modified.** With `MERLIN_STOCK_ALIGNED_ALLOC=1`, the bundled [`stock_cli.py`](compiler/compiler_library/merlin/llvmlower/stock_cli.py) rewrites the single `finalize-memref-to-llvm` in the selected pipeline to `finalize-memref-to-llvm{use-aligned-alloc=true}`. It refuses if the pipeline already sets that option or has a different number of such passes. `host_runtime.py` sets the variable from `aligned_host_allocations`.
@@ -297,6 +404,8 @@ Measured effect: 1,449,383 → 1,281,707 cycles (-167,676, -11.57%). That is lar
 So those 20 allocations go back to the heap, and dynamic allocate/free pairs rise from 61 to 81. The local branch has the same interaction; its report's "zero bound arena bytes" describes the aligned build only. Teaching the binder the two-argument `aligned_alloc` form would keep both benefits (follow-up 2 below).
 
 **How it generalizes.** Any MLIR memref-to-LLVM host whose runtime provides `aligned_alloc` gets allocation provenance that LLVM alias analysis can use. Arena planners and other `malloc`-keyed post-passes must be updated to accept it.
+
+**Merlin core.** Default on, together with step 5, once core `arena_bind` accepts `aligned_alloc`. Until then it can lose on models with many arena-bound temporaries. See [Which optimizations belong in Merlin core](#which-optimizations-belong-in-merlin-core).
 
 ### 5. Allocator and owned math call contracts
 
@@ -340,6 +449,8 @@ Measured effect: 1,281,707 → 1,137,173 cycles (-144,534, -11.28%).
 - These are producer facts for ordinary LLVM passes, not a new analysis.
 - **Limit.** Without allocation provenance (step 4) the facts are inert, which the source branch measured directly.
 
+**Merlin core.** Paired with step 4. Emit the `rsqrtf` facts where core declares compiler-owned math functions, and drop the regex rewrite. See [Which optimizations belong in Merlin core](#which-optimizations-belong-in-merlin-core).
+
 ### 6. Static strided-copy lowering
 
 **What was modified.** New pass [`compiler/backend/host_copies.py`](compiler/backend/host_copies.py) (`rewrite`). [`stock_cli.py`](compiler/compiler_library/merlin/llvmlower/stock_cli.py) splits the host pipeline at `func.func(convert-linalg-to-loops)`, prints the bufferized module, rewrites it, and resumes. The receipt is `static-host-copies.json`.
@@ -371,6 +482,8 @@ Measured effect: 1,137,173 → 1,078,242 cycles (-58,931, -5.18%).
 - **Extensions.** Borrowed caller buffers could be admitted through Merlin's typed borrowed-effect contracts, and dynamic shapes through runtime extents.
 - Merlin already has `expand_memref_copy`, but only on the Python-runner route. This is the stock-CLI port, with a disjointness proof added.
 
+**Merlin core.** Candidate, default on: merge into core `copy_expand` with this narrower strided-only rule. See [Which optimizations belong in Merlin core](#which-optimizations-belong-in-merlin-core).
+
 ### 7. Native helper inlining on the consumed LLVM
 
 **What was modified.** New pass [`compiler/backend/native_helpers.py`](compiler/backend/native_helpers.py). `materialize_combined_llvm_dialect()` applies `native_helper_policy` to the `combined.ll` that Clang actually compiles.
@@ -401,6 +514,8 @@ Measured effect: 1,078,242 → 1,067,468 cycles (-10,774, -1.00%).
 **Side effect.** The C entry wrapper is freestanding (`no-builtins`). Once everything is inlined into it, eight constant RoPE `powf` calls stay as runtime calls (0 → 8). The `inline_adapters` policy avoids this, but lost on the three-block chain in the source branch's sweep: 1,062,721 vs 1,060,118 cycles.
 
 **How it generalizes.** Any whole-program build with one entry can apply it. The general lesson is to apply link-time policy to the LLVM that is actually consumed, and to treat a missing tool as a skipped stage, not as success.
+
+**Merlin core.** The lesson moves to core; the inlining policy stays explicit. See [Which optimizations belong in Merlin core](#which-optimizations-belong-in-merlin-core).
 
 ### 8. Shared-product grouping
 
@@ -449,6 +564,8 @@ Measured effect: 1,067,468 → 1,060,118 cycles (-7,350, -0.69%).
 - Any graph where several products consume one activation is a candidate: QKV, gate/up, multi-query or grouped-query heads, and mixture-of-experts experts with a shared input.
 - **Limit.** `single_panel` requires each member's whole output to fit in at most 4 M-tiles × 4 N-tiles of the 16×16 array. Wider outputs fall back to independent products, though they remain correct.
 - The savings are bounded by the activation share of traffic. That share is large here and small for decode-time 1024-wide projections, where the weights dominate.
+
+**Merlin core.** The schedules (8b) stay in the OOT. The clustering legality check (8a) could move, but whether to cluster stays with the backend. See [Which optimizations belong in Merlin core](#which-optimizations-belong-in-merlin-core).
 
 ### Porting changes that are not optimizations
 
