@@ -19,6 +19,11 @@ typedef int i32;
 typedef long i64;
 typedef unsigned long u64;
 static float bits_float(unsigned x) { union { unsigned u; float f; } v = {x}; return v.f; }
+static float sqrt_float(float x) {
+  float result;
+  __asm__("fsqrt.s %0, %1, rne" : "=f"(result) : "f"(x));
+  return result;
+}
 static float round_even(float x) {
   if (!(x < 8388608.0f && x > -8388608.0f)) return x;
   i32 v; float r;
@@ -129,7 +134,8 @@ class Generator:
         elif k in ('arith.maxsi','arith.maxui'): expr = f'({a[0]} > {a[1]} ? {a[0]} : {a[1]})'
         elif k in ('arith.minsi','arith.minui'): expr = f'({a[0]} < {a[1]} ? {a[0]} : {a[1]})'
         elif k == 'math.roundeven': expr = f'round_even({a[0]})'
-        elif k == 'math.sqrt': expr = f'__builtin_sqrtf({a[0]})'
+        elif k == 'math.sqrt': expr = f'sqrt_float({a[0]})'
+        elif k == 'math.rsqrt': expr = f'(1.0f / sqrt_float({a[0]}))'
         elif k == 'math.absf': expr = f'__builtin_fabsf({a[0]})'
         elif k == 'arith.negf': expr = f'(-{a[0]})'
         elif k == 'arith.cmpf':

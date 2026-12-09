@@ -28,7 +28,9 @@ all function results in ABI order. No kernels/ fixtures were present.
 - Host lowering covers affine linalg generics/reductions, reduce, transpose,
   reshape, concat, splat, insert/extract slices and quantization arithmetic.
   Round-even uses RISC-V RNE conversions; FP contraction is disabled.
-  Device stores are fenced before host reads and all returns.
+  Device stores are fenced before host reads and all returns. Square root uses
+  explicit Rocket fsqrt.s with RNE, and reciprocal square root uses binary32
+  1/sqrt. Neither operation requires libm, including special-value inputs.
 - Intermediate arrays use static BSS, avoiding heap dependencies. Memory reuse
   and performance optimizations remain later-stage opportunities.
 - LLVM tools must come from a compatible suite. Execution PATH contains an older
@@ -63,3 +65,21 @@ all function results in ABI order. No kernels/ fixtures were present.
   this compiler is exclusively on Gemmini.
 - Independent public-phase gate has no dedicated tool here. Whole bottleneck
   graphs are tested through the block family. Await grader.
+
+## Round 1: public-phase reciprocal square root
+
+Grader round 0 passed format, probes (6/6), offload (3/3), and Spike (3/3),
+but public-phase compilation stopped at unsupported scalar math.rsqrt.
+Added general math.rsqrt host lowering as binary32 1/sqrt(x). Also replaced
+math.sqrt's compiler builtin with explicit fsqrt.s so negative inputs cannot
+introduce a sqrtf/errno library dependency in the bare-metal object.
+
+Validation after the fix:
+- New tests/host/rsqrt.mlir returns both sqrt and rsqrt arrays through the full
+  ABI. Its regression test compiles all stages and verifies the resulting object
+  defines forward and has no unresolved symbols. Generated assembly has fsqrt.s
+  and fdiv.s. Host math and generated tile pytest: 2 passed.
+- oot_check: clean.
+- Spike seed 118: 3/3 connected matmul, projection residual, projection block.
+- Public-phase itself remains available only to the independent grader; await
+  its rerun to confirm the missing operation was the final issue.
