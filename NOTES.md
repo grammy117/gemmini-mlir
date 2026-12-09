@@ -83,3 +83,29 @@ Validation after the fix:
 - Spike seed 118: 3/3 connected matmul, projection residual, projection block.
 - Public-phase itself remains available only to the independent grader; await
   its rerun to confirm the missing operation was the final issue.
+
+## Round 2: upstream linalg construction failure
+
+Grader round 1 again passed format, probe (6/6), and offload (3/3), then
+reported a pre-driver interface-lowering error for matmul_0_12x3x14:
+Could not build linalg op at %result = linalg.generic. Public-phase was not
+reached, so the preceding rsqrt fix remains pending independent confirmation.
+
+Investigation and evidence:
+- oot_run seed 829351741, families matmul/matmul_bias/matmul_chain: 3/3 pass
+  with max_dim 16 and 32. The exposed tool draws different shapes from the
+  grader despite the same reported seed. A matmul-only replay also passes.
+- A valid complete interface with exactly M=12,K=3,N=14 compiles through every
+  target stage to forward.o. Reproducer and artifacts are under
+  build/upstream-repro/ (not compiler inputs or dependencies).
+- Host math/tile pytest still passes (2 tests); oot_check is clean.
+- The reported failure occurs in Merlin interface lowering, before target
+  driver invocation. The documented optional shared transforms run after input
+  admission/parsing, so there is no supported repository hook to repair the
+  reported linalg construction error before it occurs. Merlin implementation
+  and grader source are unavailable and were not inspected.
+
+No backend or shared-plan change is justified by this evidence. Preserve the
+working implementation and rsqrt fix. The external interface-lowering issue
+needs a reproducible source input or upstream repair; a fresh independent
+public-phase evaluation is still needed.
