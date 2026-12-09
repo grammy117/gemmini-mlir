@@ -1,4 +1,4 @@
 {
   "schema": "merlin.oot.pipeline",
-  "passes": []
+  "passes": [{"name": "verify-gemmini-static-schedule", "after": "tile", "module": "verify_schedule"}]
 }

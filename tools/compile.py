@@ -80,6 +80,8 @@ def main() -> int:
             break
     record = {"schema": "merlin.oot.compile", "stages": stages, "passes": passes,
               "knobs": context.get("knobs", {})}
+    if "quantization" in context:
+        record["quantization"] = context["quantization"]
     if args.through:
         record["through"] = args.through
         record["physical_residency_claimed"] = False

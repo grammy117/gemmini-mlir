@@ -1,9 +1,7 @@
-"""Conversion `lower-gemmini-tile-to-gemmini-isa`: tile -> isa.
+"""lower-gemmini-tile-to-gemmini-isa: explicit gemmini_isa RoCC and host schedules."""
+from ..common import parse, dump
+from .host import Generator
+PASS = 'lower-gemmini-tile-to-gemmini-isa'
 
-Parse the incoming IR, rewrite it into the `isa` level, and print it.
-"""
-PASS = "lower-gemmini-tile-to-gemmini-isa"
-
-
-def convert(text: str) -> str:
-    raise NotImplementedError("lower-gemmini-tile-to-gemmini-isa is not implemented yet")
+def convert(text):
+    return dump(Generator(parse(text)).run())

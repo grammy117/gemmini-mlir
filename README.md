@@ -1,37 +1,42 @@
-# gemmini-mlir
+# Gemmini out-of-tree compiler
 
-Merlin out-of-tree compiler starter for gemmini (xdsl flavor, `merlin.oot`).
+This xDSL compiler accepts complete static Merlin interface functions and produces
+one bare-pointer forward entry, with argument pointers followed by result
+pointers. The conversion chain is input -> tile -> isa -> llvm.
 
-## Dialect levels
+The importer follows dispatch-region SSA operands, including i32 column bias,
+and preserves surrounding host operations and function result order. Pinned
+virtual tiles retain the generated executable gemmini_tile.matmul operation.
+General products use a registered gemmini_tile.product schedule operation.
 
-| level | dialect | models |
-| --- | --- | --- |
-| `tile` | `gemmini_tile` | Typed tile computations with executable semantics derived from the design contract. |
-| `isa` | `gemmini_isa` | Instruction encodings, operand constraints and verifier rules derived from isa.py. |
+The tile verification pass checks the 16-lane design and operand types. The ISA
+conversion expands each product into explicit weight-stationary schedules using
+two scratchpad tile windows and one accumulator tile. Boundary dimensions use
+instruction row/column counts. Bias loads use a separate load context with zero
+host row stride. Later reduction tiles accumulate; full i32 readout bypasses
+narrowing. No hardware loop commands are emitted.
 
-## Conversion chain
+Host tensor layouts, slices, concatenation, reductions, scalar arithmetic and
+quantization lower through EmitC fragments. The ISA stage contains individual
+verified gemmini_isa.issue operations with encoding fields and symbolic host
+register expressions. The final conversion compiles these fragments with Clang
+and imports the complete LLVM dialect. Object emission uses this final LLVM
+stage to generate forward.o, including all host operations and RoCC commands.
+Stores are fenced before host consumers and before return.
 
-`input -> tile -> isa -> llvm`
+Supported programs include plain/bias/connected products, convolution im2col,
+float epilogues, quantization, identity/projection residuals, max/average pooling,
+fully connected layers, and complete bottlenecks. Connected products and multiple
+live results use one compilation and entry point. Static intermediate arrays
+reside in BSS, avoiding bare-metal heap or external math-library dependencies.
 
-The generated driver calls each step in `conversion/<from>_to_<to>/`. The starter
-provides conversion entry points. The backend author or agent implements and tests
-the rewrites before running end-to-end compilation.
+Compile with: python tools/compile.py INPUT --out DIR [--context CONTEXT]
+The output contains stage IR, compile.json and forward.o with abi merlin.c.
+The --through tile option stops after the checked tile stage. LLVM tools resolve
+from LLVM_BIN, the installed llvm-build suite, then PATH; Clang and
+mlir-translate must be compatible versions.
 
-The generated [tile importer](conversion/input_to_tile/__init__.py) checks the
-design and mapping hashes and translates bound `merlin_iface.tile`
-operations to the generated virtual dialect. Run
-`merlin oot compile . INTERFACE --through tile --out DIR` for the virtual IR
-receipt. Run `python tools/run_tile.py --help` for the raw buffer options.
-Residency metadata records a request for a later stage. Tile-to-ISA, scheduling
-and code generation need a physical backend.
-
-
-## Global optimization
-
-The OOT driver reads [its target dialect pipeline](dialect/transforms/pipeline.json). Merlin reads
-[heuristic knobs](global-opt/heuristics/knobs.json) and [quantization schemes](global-opt/quantization/schemes.json). Merlin reads transform and fusion selections from `global-opt/plan.json` for this interface input.
-See `docs/oot-repository-format.md` in the Merlin checkout for the integration contract.
-
-## Build and compile
-
-The [OOT manifest](merlin-oot.json) records the build and compile commands.
+Shared placement is selected in global-opt/plan.json. Quantization admission
+uses the generated numerical contracts; explicit interface host arithmetic
+implements the epilogues. This initial functional backend adds no tuning knobs.
+Generated tile interpreter and machine encoding fixtures remain under tests/.
