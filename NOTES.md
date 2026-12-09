@@ -109,3 +109,28 @@ No backend or shared-plan change is justified by this evidence. Preserve the
 working implementation and rsqrt fix. The external interface-lowering issue
 needs a reproducible source input or upstream repair; a fresh independent
 public-phase evaluation is still needed.
+
+## Round 3: public-phase error function
+
+Grader round 2 passed format, probe (6/6), offload (3/3), and Spike (3/3).
+The previous upstream linalg construction failure did not recur. Public-phase
+now compiles beyond rsqrt and stops at unsupported scalar math.erf.
+
+Added reusable math.erf lowering to an object-local erf_float routine in
+conversion/tile_to_isa/math_runtime.py. It evaluates Kummer's positive series
+for erf, using binary64 intermediates to avoid cancellation near +/-1. The
+exp(-x*x) factor uses a Taylor series after reduction to [-0.5,0], then five
+squarings. At |x| >= 4, binary32 erf rounds to +/-1. NaNs and signed zero are
+preserved. No external exp/erf/libm symbols or heap are needed. This is general
+host numerical lowering and does not select programs or models by name.
+
+Validation:
+- The full-chain host fixture now returns sqrt, rsqrt, and erf through the ABI;
+  its object defines forward and has no unresolved symbols.
+- A native compilation of the exact runtime C is compared against independent
+  system binary64 math.erf rounded to binary32: 20,000 uniform samples, 4,000
+  random bit patterns, and explicit special/boundary values agree within 1 ULP.
+- Host math and tile regression tests: 3 passed.
+- oot_check: clean.
+- Spike seed 277: 3/3 connected products, identity block, fully connected layer.
+- The independent public-phase rerun is still needed to establish the final gate.

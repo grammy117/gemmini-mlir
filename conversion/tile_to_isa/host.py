@@ -11,6 +11,7 @@ from xdsl.dialects.llvm import LLVMPointerType
 from xdsl.ir.affine import AffineDimExpr, AffineConstantExpr, AffineBinaryOpExpr
 from ..common import name, attr, ints
 from ...dialect.isa.dynamic import IssueOp
+from .math_runtime import ERF_RUNTIME
 
 HEADER = r'''
 typedef signed char i8;
@@ -76,7 +77,7 @@ class Generator:
         self.names = {}
         self.serial = 0
         self.ops = []
-        self.globals = [HEADER]
+        self.globals = [HEADER, ERF_RUNTIME]
 
     def unique(self, prefix='v'):
         self.serial += 1
@@ -136,6 +137,7 @@ class Generator:
         elif k == 'math.roundeven': expr = f'round_even({a[0]})'
         elif k == 'math.sqrt': expr = f'sqrt_float({a[0]})'
         elif k == 'math.rsqrt': expr = f'(1.0f / sqrt_float({a[0]}))'
+        elif k == 'math.erf': expr = f'erf_float({a[0]})'
         elif k == 'math.absf': expr = f'__builtin_fabsf({a[0]})'
         elif k == 'arith.negf': expr = f'(-{a[0]})'
         elif k == 'arith.cmpf':

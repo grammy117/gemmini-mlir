@@ -29,6 +29,8 @@ float epilogues, quantization, identity/projection residuals, max/average poolin
 fully connected layers, and complete bottlenecks. Connected products and multiple
 live results use one compilation and entry point. Static intermediate arrays
 reside in BSS, avoiding bare-metal heap or external math-library dependencies.
+Square root, reciprocal square root, and error-function epilogues use local
+runtime code and Rocket floating-point instructions.
 
 Compile with: python tools/compile.py INPUT --out DIR [--context CONTEXT]
 The output contains stage IR, compile.json and forward.o with abi merlin.c.
