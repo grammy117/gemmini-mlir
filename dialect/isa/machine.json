@@ -1,0 +1,8202 @@
+{
+ "schema": "merlin.machine",
+ "target": "gemmini",
+ "design_sha256": "42b66787397bb3ac79a6d980d3dcd9a98e9d012ed56fd11a6bf80305963ab8d8",
+ "isa_sha256": "c2d0b020a4ce1e0f2d67b60f2eff5ea17cabd2233da83efa9e3eba97c62f3f2f",
+ "instructions": [
+  {
+   "id": "CONFIG",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 123,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 0,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "execute",
+     "effect": "Set dataflow, transpose, shifts and row strides.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "config_type",
+         "offset": 0,
+         "width": 2,
+         "step": 1
+        },
+        {
+         "name": "dataflow",
+         "offset": 2,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "activation",
+         "offset": 3,
+         "width": 2,
+         "step": 1
+        },
+        {
+         "name": "strides_only",
+         "offset": 7,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "transpose_a",
+         "offset": 8,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "transpose_b",
+         "offset": 9,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "a_stride",
+         "offset": 16,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "accumulator_scale_bits",
+         "offset": 32,
+         "width": 32,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "input_shift",
+         "offset": 0,
+         "width": 32,
+         "step": 1
+        },
+        {
+         "name": "relu6_shift",
+         "offset": 32,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "c_stride",
+         "offset": 48,
+         "width": 16,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": {
+      "register": "rs1",
+      "field": "config_type",
+      "value": 0
+     },
+     "requirement": null
+    },
+    {
+     "name": "load",
+     "effect": "Configure one of three move-in contexts.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "config_type",
+         "offset": 0,
+         "width": 2,
+         "step": 1
+        },
+        {
+         "name": "shrink",
+         "offset": 2,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "state",
+         "offset": 3,
+         "width": 2,
+         "step": 1,
+         "maximum": 2
+        },
+        {
+         "name": "pixel_repeats",
+         "offset": 8,
+         "width": 5,
+         "step": 1
+        },
+        {
+         "name": "block_stride",
+         "offset": 16,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "scale_bits",
+         "offset": 32,
+         "width": 32,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "host_stride_bytes",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": {
+      "register": "rs1",
+      "field": "config_type",
+      "value": 1
+     },
+     "requirement": null
+    },
+    {
+     "name": "store",
+     "effect": "Set store stride, scale and pooling window.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "config_type",
+         "offset": 0,
+         "width": 2,
+         "step": 1
+        },
+        {
+         "name": "activation",
+         "offset": 2,
+         "width": 2,
+         "step": 1
+        },
+        {
+         "name": "pool_stride",
+         "offset": 4,
+         "width": 2,
+         "step": 1
+        },
+        {
+         "name": "pool_size",
+         "offset": 6,
+         "width": 2,
+         "step": 1
+        },
+        {
+         "name": "upper_padding",
+         "offset": 8,
+         "width": 2,
+         "step": 1
+        },
+        {
+         "name": "left_padding",
+         "offset": 10,
+         "width": 2,
+         "step": 1
+        },
+        {
+         "name": "pool_out_dim",
+         "offset": 24,
+         "width": 8,
+         "step": 1
+        },
+        {
+         "name": "pool_out_rows",
+         "offset": 32,
+         "width": 8,
+         "step": 1
+        },
+        {
+         "name": "pool_out_columns",
+         "offset": 40,
+         "width": 8,
+         "step": 1
+        },
+        {
+         "name": "out_rows",
+         "offset": 48,
+         "width": 8,
+         "step": 1
+        },
+        {
+         "name": "out_columns",
+         "offset": 56,
+         "width": 8,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "host_stride_bytes",
+         "offset": 0,
+         "width": 32,
+         "step": 1
+        },
+        {
+         "name": "accumulator_scale_bits",
+         "offset": 32,
+         "width": 32,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": {
+      "register": "rs1",
+      "field": "config_type",
+      "value": 2
+     },
+     "requirement": null
+    },
+    {
+     "name": "normalization",
+     "effect": "Set normalization constants.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "config_type",
+         "offset": 0,
+         "width": 2,
+         "step": 1
+        },
+        {
+         "name": "statistics_id",
+         "offset": 8,
+         "width": 8,
+         "step": 1
+        },
+        {
+         "name": "activation_msb",
+         "offset": 16,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "statistics_id_only",
+         "offset": 17,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "constant_type",
+         "offset": 18,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "constant",
+         "offset": 32,
+         "width": 32,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "qb",
+         "offset": 0,
+         "width": 32,
+         "step": 1
+        },
+        {
+         "name": "qc",
+         "offset": 32,
+         "width": 32,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": {
+      "register": "rs1",
+      "field": "config_type",
+      "value": 3
+     },
+     "requirement": "Normalization is unavailable in this ISA profile.",
+     "availability": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "MVIN2",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 33554555,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 1,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "move_in",
+     "effect": "Load a host tile into local rows.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "host_address",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "destination_row",
+         "offset": 0,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "destination_garbage",
+         "offset": 14,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_norm_command",
+         "offset": 26,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "destination_read_full",
+         "offset": 29,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_accumulate",
+         "offset": 30,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_is_accumulator",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_columns",
+         "offset": 32,
+         "width": 7,
+         "step": 1
+        },
+        {
+         "name": "destination_rows",
+         "offset": 48,
+         "width": 5,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ]
+  },
+  {
+   "id": "MVIN",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 67108987,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 2,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "move_in",
+     "effect": "Load a host tile into local rows.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "host_address",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "destination_row",
+         "offset": 0,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "destination_garbage",
+         "offset": 14,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_norm_command",
+         "offset": 26,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "destination_read_full",
+         "offset": 29,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_accumulate",
+         "offset": 30,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_is_accumulator",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_columns",
+         "offset": 32,
+         "width": 7,
+         "step": 1
+        },
+        {
+         "name": "destination_rows",
+         "offset": 48,
+         "width": 5,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ]
+  },
+  {
+   "id": "MVIN3",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 469762171,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 3,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "move_in",
+     "effect": "Load a host tile into local rows.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "host_address",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "destination_row",
+         "offset": 0,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "destination_garbage",
+         "offset": 14,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_norm_command",
+         "offset": 26,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "destination_read_full",
+         "offset": 29,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_accumulate",
+         "offset": 30,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_is_accumulator",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_columns",
+         "offset": 32,
+         "width": 7,
+         "step": 1
+        },
+        {
+         "name": "destination_rows",
+         "offset": 48,
+         "width": 5,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ]
+  },
+  {
+   "id": "MVOUT",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 100663419,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 4,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "mvout",
+     "effect": "Store local rows to host.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "host_address",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "source_row",
+         "offset": 0,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "source_garbage",
+         "offset": 14,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "source_norm_command",
+         "offset": 26,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "source_read_full",
+         "offset": 29,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "source_accumulate",
+         "offset": 30,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "source_is_accumulator",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "source_columns",
+         "offset": 32,
+         "width": 7,
+         "step": 1
+        },
+        {
+         "name": "source_rows",
+         "offset": 48,
+         "width": 5,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ]
+  },
+  {
+   "id": "STORE_SPAD",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 771752059,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 5,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "store_spad",
+     "effect": "Store to local scratchpad.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "destination_row",
+         "offset": 0,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "destination_garbage",
+         "offset": 14,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_norm_command",
+         "offset": 26,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "destination_read_full",
+         "offset": 29,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_accumulate",
+         "offset": 30,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_is_accumulator",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "stride",
+         "offset": 32,
+         "width": 32,
+         "step": 1,
+         "unit": "scratchpad_row"
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "source_row",
+         "offset": 0,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "source_garbage",
+         "offset": 14,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "source_norm_command",
+         "offset": 26,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "source_read_full",
+         "offset": 29,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "source_accumulate",
+         "offset": 30,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "source_is_accumulator",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "source_columns",
+         "offset": 32,
+         "width": 7,
+         "step": 1
+        },
+        {
+         "name": "source_rows",
+         "offset": 48,
+         "width": 5,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": "STORE_SPAD is unavailable in this ISA profile.",
+     "availability": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "COMPUTE_PRELOADED",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 134217851,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 6,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "compute",
+     "effect": "Compute with newly loaded state.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "a_row",
+         "offset": 0,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "a_garbage",
+         "offset": 14,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "a_norm_command",
+         "offset": 26,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "a_read_full",
+         "offset": 29,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "a_accumulate",
+         "offset": 30,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "a_is_accumulator",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "a_columns",
+         "offset": 32,
+         "width": 5,
+         "step": 1,
+         "maximum": 16
+        },
+        {
+         "name": "a_rows",
+         "offset": 48,
+         "width": 5,
+         "step": 1,
+         "maximum": 16
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "b_row",
+         "offset": 0,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "b_garbage",
+         "offset": 14,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "b_norm_command",
+         "offset": 26,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "b_read_full",
+         "offset": 29,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "b_accumulate",
+         "offset": 30,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "b_is_accumulator",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "b_columns",
+         "offset": 32,
+         "width": 5,
+         "step": 1,
+         "maximum": 16
+        },
+        {
+         "name": "b_rows",
+         "offset": 48,
+         "width": 5,
+         "step": 1,
+         "maximum": 16
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ]
+  },
+  {
+   "id": "COMPUTE_ACCUMULATE",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 167772283,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 7,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "compute_accumulate",
+     "effect": "Compute with resident state.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "a_row",
+         "offset": 0,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "a_garbage",
+         "offset": 14,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "a_norm_command",
+         "offset": 26,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "a_read_full",
+         "offset": 29,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "a_accumulate",
+         "offset": 30,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "a_is_accumulator",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "a_columns",
+         "offset": 32,
+         "width": 5,
+         "step": 1,
+         "maximum": 16
+        },
+        {
+         "name": "a_rows",
+         "offset": 48,
+         "width": 5,
+         "step": 1,
+         "maximum": 16
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "b_row",
+         "offset": 0,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "b_garbage",
+         "offset": 14,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "b_norm_command",
+         "offset": 26,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "b_read_full",
+         "offset": 29,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "b_accumulate",
+         "offset": 30,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "b_is_accumulator",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "b_columns",
+         "offset": 32,
+         "width": 5,
+         "step": 1,
+         "maximum": 16
+        },
+        {
+         "name": "b_rows",
+         "offset": 48,
+         "width": 5,
+         "step": 1,
+         "maximum": 16
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ]
+  },
+  {
+   "id": "PRELOAD",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 201326715,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 8,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "preload",
+     "effect": "Set the stationary operand and result window.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "preload_row",
+         "offset": 0,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "preload_garbage",
+         "offset": 14,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "preload_norm_command",
+         "offset": 26,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "preload_read_full",
+         "offset": 29,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "preload_accumulate",
+         "offset": 30,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "preload_is_accumulator",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "preload_columns",
+         "offset": 32,
+         "width": 5,
+         "step": 1,
+         "maximum": 16
+        },
+        {
+         "name": "preload_rows",
+         "offset": 48,
+         "width": 5,
+         "step": 1,
+         "maximum": 16
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "destination_row",
+         "offset": 0,
+         "width": 14,
+         "step": 1
+        },
+        {
+         "name": "destination_garbage",
+         "offset": 14,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_norm_command",
+         "offset": 26,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "destination_read_full",
+         "offset": 29,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_accumulate",
+         "offset": 30,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_is_accumulator",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "destination_columns",
+         "offset": 32,
+         "width": 5,
+         "step": 1,
+         "maximum": 16
+        },
+        {
+         "name": "destination_rows",
+         "offset": 48,
+         "width": 5,
+         "step": 1,
+         "maximum": 16
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ]
+  },
+  {
+   "id": "LOOP_WS",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 268435579,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 9,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_ws",
+     "effect": "Launch a weight-stationary matrix or residual loop.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "accumulate",
+         "offset": 0,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "full_c",
+         "offset": 1,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "low_d",
+         "offset": 2,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "activation",
+         "offset": 8,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "b_scratchpad",
+         "offset": 16,
+         "width": 2,
+         "step": 1
+        },
+        {
+         "name": "a_scratchpad",
+         "offset": 18,
+         "width": 2,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "transpose_a",
+         "offset": 0,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "transpose_b",
+         "offset": 1,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "residual_add",
+         "offset": 2,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "skip_load_a",
+         "offset": 3,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "skip_load_b",
+         "offset": 4,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "skip_load_d",
+         "offset": 5,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "skip_execute",
+         "offset": 6,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "skip_store",
+         "offset": 7,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "advance_accumulator",
+         "offset": 8,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "scratchpad_only",
+         "offset": 9,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "c_scratchpad_address",
+         "offset": 32,
+         "width": 32,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_WS_CONFIG_BOUNDS",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 301990011,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 10,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_ws_config_bounds",
+     "effect": "Set matrix tile counts and padding.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "pad_i",
+         "offset": 0,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "pad_j",
+         "offset": 16,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "pad_k",
+         "offset": 32,
+         "width": 16,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "max_i",
+         "offset": 0,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "max_j",
+         "offset": 16,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "max_k",
+         "offset": 32,
+         "width": 16,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_WS_CONFIG_ADDRS_AB",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 335544443,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 11,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_ws_config_addrs_ab",
+     "effect": "Set a_address and b_address.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "a_address",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "b_address",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_WS_CONFIG_ADDRS_DC",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 369098875,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 12,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_ws_config_addrs_dc",
+     "effect": "Set d_address and c_address.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "d_address",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "c_address",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_WS_CONFIG_STRIDES_AB",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 402653307,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 13,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_ws_config_strides_ab",
+     "effect": "Set a_stride and b_stride.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "a_stride",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "b_stride",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_WS_CONFIG_STRIDES_DC",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 436207739,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 14,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_ws_config_strides_dc",
+     "effect": "Set d_stride and c_stride.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "d_stride",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "c_stride",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_WS_CONFIG_SPAD_AB",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 805306491,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 15,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_ws_config_spad_ab",
+     "effect": "Set local A start and exclusive B end.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "a_start",
+         "offset": 0,
+         "width": 14,
+         "step": 1,
+         "unit": "scratchpad_row"
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "b_end",
+         "offset": 0,
+         "width": 15,
+         "step": 1,
+         "unit": "scratchpad_row"
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_WS_CONFIG_SPAD_C",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 838860923,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 16,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_ws_config_spad_c",
+     "effect": "Consume the selector.",
+     "registers": [],
+     "selector": null,
+     "requirement": "This selector has no payload or configuration update.",
+     "availability": "reserved"
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_CONV_WS",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 503316603,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 17,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_conv_ws",
+     "effect": "Launch a weight-stationary convolution.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "no_bias",
+         "offset": 0,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "rotate_weights",
+         "offset": 1,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "transpose_output_1203",
+         "offset": 2,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "transpose_weight_1203",
+         "offset": 3,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "transpose_weight_0132",
+         "offset": 4,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "transpose_input_3120",
+         "offset": 5,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "depthwise",
+         "offset": 6,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "max_pixels_per_row",
+         "offset": 8,
+         "width": 8,
+         "step": 1
+        },
+        {
+         "name": "b_scratchpad",
+         "offset": 16,
+         "width": 2,
+         "step": 1
+        },
+        {
+         "name": "a_scratchpad",
+         "offset": 18,
+         "width": 2,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "no_pool",
+         "offset": 0,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "downsample",
+         "offset": 1,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "input_dilated",
+         "offset": 2,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "activation",
+         "offset": 3,
+         "width": 2,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_CONV_WS_CONFIG_1",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 536871035,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 18,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_conv_ws_config_1",
+     "effect": "Set tensor geometry.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "batch",
+         "offset": 0,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "input_rows",
+         "offset": 16,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "input_channels",
+         "offset": 32,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "output_channels",
+         "offset": 48,
+         "width": 16,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "output_rows",
+         "offset": 0,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "pool_output_rows",
+         "offset": 16,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "output_columns",
+         "offset": 32,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "stride",
+         "offset": 48,
+         "width": 8,
+         "step": 1
+        },
+        {
+         "name": "padding",
+         "offset": 56,
+         "width": 8,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_CONV_WS_CONFIG_2",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 570425467,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 19,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_conv_ws_config_2",
+     "effect": "Set pooling geometry and loop bounds.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "pool_padding",
+         "offset": 0,
+         "width": 8,
+         "step": 1
+        },
+        {
+         "name": "pool_stride",
+         "offset": 8,
+         "width": 8,
+         "step": 1
+        },
+        {
+         "name": "pool_size",
+         "offset": 16,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "pool_output_columns",
+         "offset": 32,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "kernel_dim",
+         "offset": 48,
+         "width": 16,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "channels",
+         "offset": 0,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "columns",
+         "offset": 16,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "rows",
+         "offset": 32,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "batches",
+         "offset": 48,
+         "width": 16,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_CONV_WS_CONFIG_3",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 603979899,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 20,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_conv_ws_config_3",
+     "effect": "Set kernel bounds and input padding.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "left_padding",
+         "offset": 0,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "kernel_channels",
+         "offset": 16,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "kernel_columns",
+         "offset": 32,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "kernel_rows",
+         "offset": 48,
+         "width": 16,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "input_columns",
+         "offset": 0,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "pool_left_padding",
+         "offset": 16,
+         "width": 8,
+         "step": 1
+        },
+        {
+         "name": "down_padding",
+         "offset": 24,
+         "width": 8,
+         "step": 1
+        },
+        {
+         "name": "up_padding",
+         "offset": 32,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "right_padding",
+         "offset": 48,
+         "width": 16,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_CONV_WS_CONFIG_4",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 637534331,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 21,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_conv_ws_config_4",
+     "effect": "Set bounds, dilation and tensor strides.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "kernel_dilation",
+         "offset": 0,
+         "width": 10,
+         "step": 1
+        },
+        {
+         "name": "pool_down_padding",
+         "offset": 10,
+         "width": 11,
+         "step": 1
+        },
+        {
+         "name": "pool_up_padding",
+         "offset": 21,
+         "width": 11,
+         "step": 1
+        },
+        {
+         "name": "pool_right_padding",
+         "offset": 32,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "output_rows",
+         "offset": 48,
+         "width": 16,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "output_columns",
+         "offset": 0,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "output_stride",
+         "offset": 16,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "weight_stride",
+         "offset": 32,
+         "width": 16,
+         "step": 1
+        },
+        {
+         "name": "input_stride",
+         "offset": 48,
+         "width": 16,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_CONV_WS_CONFIG_5",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 671088763,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 22,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_conv_ws_config_5",
+     "effect": "Set weight_address and output_address.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "weight_address",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "output_address",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "LOOP_CONV_WS_CONFIG_6",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 704643195,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 23,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "loop_conv_ws_config_6",
+     "effect": "Set bias_address and input_address.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "bias_address",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      },
+      {
+       "register": "rs2",
+       "fields": [
+        {
+         "name": "input_address",
+         "offset": 0,
+         "width": 64,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  {
+   "id": "FLUSH",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 234881147,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 24,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "flush",
+     "effect": "Invalidate frontend translations.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "skip",
+         "offset": 0,
+         "width": 1,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ]
+  },
+  {
+   "id": "CLKGATE_EN",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 738197627,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 25,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "clkgate_en",
+     "effect": "Set clock enable while idle.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "enable",
+         "offset": 0,
+         "width": 1,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": "Clock control is unavailable in this ISA profile.",
+     "availability": "disabled"
+    }
+   ]
+  },
+  {
+   "id": "COUNTER_OP",
+   "encoding": "word",
+   "width": 32,
+   "mask": 4261412991,
+   "match": 4227858555,
+   "operands": [
+    {
+     "name": "rd",
+     "offset": 7,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "xs2",
+     "offset": 12,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xs1",
+     "offset": 13,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "xd",
+     "offset": 14,
+     "width": 1,
+     "step": 1
+    },
+    {
+     "name": "rs1",
+     "offset": 15,
+     "width": 5,
+     "step": 1
+    },
+    {
+     "name": "rs2",
+     "offset": 20,
+     "width": 5,
+     "step": 1
+    }
+   ],
+   "operand_domains": [],
+   "priority": 26,
+   "register_operands": [
+    {
+     "field": "rd",
+     "register_file": "host_gpr",
+     "offset": 7,
+     "width": 5,
+     "access": "write",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xd",
+      "offset": 14
+     }
+    },
+    {
+     "field": "rs1",
+     "register_file": "host_gpr",
+     "offset": 15,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs1",
+      "offset": 13
+     }
+    },
+    {
+     "field": "rs2",
+     "register_file": "host_gpr",
+     "offset": 20,
+     "width": 5,
+     "access": "read",
+     "span": 1,
+     "hardwired_zero": true,
+     "wait_for_readers": true,
+     "enable": {
+      "field": "xs2",
+      "offset": 12
+     }
+    }
+   ],
+   "payloads": [
+    {
+     "name": "counter_op",
+     "effect": "Read and update a selected counter.",
+     "registers": [
+      {
+       "register": "rs1",
+       "fields": [
+        {
+         "name": "reset_counters",
+         "offset": 0,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "reset_snapshot",
+         "offset": 1,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "snapshot",
+         "offset": 2,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "configure",
+         "offset": 3,
+         "width": 1,
+         "step": 1
+        },
+        {
+         "name": "index",
+         "offset": 4,
+         "width": 3,
+         "step": 1
+        },
+        {
+         "name": "event",
+         "offset": 12,
+         "width": 6,
+         "step": 1
+        },
+        {
+         "name": "external",
+         "offset": 31,
+         "width": 1,
+         "step": 1
+        }
+       ],
+       "width": 64
+      }
+     ],
+     "selector": null,
+     "requirement": null
+    }
+   ]
+  }
+ ],
+ "operations": {
+  "config_execute": {
+   "mode": "CONFIG",
+   "payload": "execute",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_config_type": [
+     0,
+     0,
+     1,
+     "rs1",
+     "config_type",
+     0
+    ],
+    "rs1_dataflow": [
+     0,
+     1,
+     1,
+     "rs1",
+     "dataflow",
+     2
+    ],
+    "rs1_activation": [
+     0,
+     3,
+     1,
+     "rs1",
+     "activation",
+     3
+    ],
+    "rs1_strides_only": [
+     0,
+     1,
+     1,
+     "rs1",
+     "strides_only",
+     7
+    ],
+    "rs1_transpose_a": [
+     0,
+     1,
+     1,
+     "rs1",
+     "transpose_a",
+     8
+    ],
+    "rs1_transpose_b": [
+     0,
+     1,
+     1,
+     "rs1",
+     "transpose_b",
+     9
+    ],
+    "rs1_a_stride": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "a_stride",
+     16
+    ],
+    "rs1_accumulator_scale_bits": [
+     0,
+     4294967295,
+     1,
+     "rs1",
+     "accumulator_scale_bits",
+     32
+    ],
+    "rs2_input_shift": [
+     0,
+     4294967295,
+     1,
+     "rs2",
+     "input_shift",
+     0
+    ],
+    "rs2_relu6_shift": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "relu6_shift",
+     32
+    ],
+    "rs2_c_stride": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "c_stride",
+     48
+    ]
+   },
+   "match": 123,
+   "shadow": []
+  },
+  "config_load": {
+   "mode": "CONFIG",
+   "payload": "load",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_config_type": [
+     1,
+     1,
+     1,
+     "rs1",
+     "config_type",
+     0
+    ],
+    "rs1_shrink": [
+     0,
+     1,
+     1,
+     "rs1",
+     "shrink",
+     2
+    ],
+    "rs1_state": [
+     0,
+     2,
+     1,
+     "rs1",
+     "state",
+     3
+    ],
+    "rs1_pixel_repeats": [
+     0,
+     31,
+     1,
+     "rs1",
+     "pixel_repeats",
+     8
+    ],
+    "rs1_block_stride": [
+     0,
+     16383,
+     1,
+     "rs1",
+     "block_stride",
+     16
+    ],
+    "rs1_scale_bits": [
+     0,
+     4294967295,
+     1,
+     "rs1",
+     "scale_bits",
+     32
+    ],
+    "rs2_host_stride_bytes": [
+     0,
+     18446744073709551615,
+     1,
+     "rs2",
+     "host_stride_bytes",
+     0
+    ]
+   },
+   "match": 123,
+   "shadow": []
+  },
+  "config_store": {
+   "mode": "CONFIG",
+   "payload": "store",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_config_type": [
+     2,
+     2,
+     1,
+     "rs1",
+     "config_type",
+     0
+    ],
+    "rs1_activation": [
+     0,
+     3,
+     1,
+     "rs1",
+     "activation",
+     2
+    ],
+    "rs1_pool_stride": [
+     0,
+     3,
+     1,
+     "rs1",
+     "pool_stride",
+     4
+    ],
+    "rs1_pool_size": [
+     0,
+     3,
+     1,
+     "rs1",
+     "pool_size",
+     6
+    ],
+    "rs1_upper_padding": [
+     0,
+     3,
+     1,
+     "rs1",
+     "upper_padding",
+     8
+    ],
+    "rs1_left_padding": [
+     0,
+     3,
+     1,
+     "rs1",
+     "left_padding",
+     10
+    ],
+    "rs1_pool_out_dim": [
+     0,
+     255,
+     1,
+     "rs1",
+     "pool_out_dim",
+     24
+    ],
+    "rs1_pool_out_rows": [
+     0,
+     255,
+     1,
+     "rs1",
+     "pool_out_rows",
+     32
+    ],
+    "rs1_pool_out_columns": [
+     0,
+     255,
+     1,
+     "rs1",
+     "pool_out_columns",
+     40
+    ],
+    "rs1_out_rows": [
+     0,
+     255,
+     1,
+     "rs1",
+     "out_rows",
+     48
+    ],
+    "rs1_out_columns": [
+     0,
+     255,
+     1,
+     "rs1",
+     "out_columns",
+     56
+    ],
+    "rs2_host_stride_bytes": [
+     0,
+     4294967295,
+     1,
+     "rs2",
+     "host_stride_bytes",
+     0
+    ],
+    "rs2_accumulator_scale_bits": [
+     0,
+     4294967295,
+     1,
+     "rs2",
+     "accumulator_scale_bits",
+     32
+    ]
+   },
+   "match": 123,
+   "shadow": []
+  },
+  "config_normalization": {
+   "mode": "CONFIG",
+   "payload": "normalization",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_config_type": [
+     3,
+     3,
+     1,
+     "rs1",
+     "config_type",
+     0
+    ],
+    "rs1_statistics_id": [
+     0,
+     255,
+     1,
+     "rs1",
+     "statistics_id",
+     8
+    ],
+    "rs1_activation_msb": [
+     0,
+     1,
+     1,
+     "rs1",
+     "activation_msb",
+     16
+    ],
+    "rs1_statistics_id_only": [
+     0,
+     1,
+     1,
+     "rs1",
+     "statistics_id_only",
+     17
+    ],
+    "rs1_constant_type": [
+     0,
+     1,
+     1,
+     "rs1",
+     "constant_type",
+     18
+    ],
+    "rs1_constant": [
+     0,
+     4294967295,
+     1,
+     "rs1",
+     "constant",
+     32
+    ],
+    "rs2_qb": [
+     0,
+     4294967295,
+     1,
+     "rs2",
+     "qb",
+     0
+    ],
+    "rs2_qc": [
+     0,
+     4294967295,
+     1,
+     "rs2",
+     "qc",
+     32
+    ]
+   },
+   "match": 123,
+   "shadow": []
+  },
+  "mvin2": {
+   "mode": "MVIN2",
+   "payload": "move_in",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_host_address": [
+     0,
+     18446744073709551615,
+     1,
+     "rs1",
+     "host_address",
+     0
+    ],
+    "rs2_destination_row": [
+     0,
+     16383,
+     1,
+     "rs2",
+     "destination_row",
+     0
+    ],
+    "rs2_destination_garbage": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_garbage",
+     14
+    ],
+    "rs2_destination_norm_command": [
+     0,
+     7,
+     1,
+     "rs2",
+     "destination_norm_command",
+     26
+    ],
+    "rs2_destination_read_full": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_read_full",
+     29
+    ],
+    "rs2_destination_accumulate": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_accumulate",
+     30
+    ],
+    "rs2_destination_is_accumulator": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_is_accumulator",
+     31
+    ],
+    "rs2_destination_columns": [
+     0,
+     127,
+     1,
+     "rs2",
+     "destination_columns",
+     32
+    ],
+    "rs2_destination_rows": [
+     0,
+     31,
+     1,
+     "rs2",
+     "destination_rows",
+     48
+    ]
+   },
+   "match": 33554555,
+   "shadow": []
+  },
+  "mvin": {
+   "mode": "MVIN",
+   "payload": "move_in",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_host_address": [
+     0,
+     18446744073709551615,
+     1,
+     "rs1",
+     "host_address",
+     0
+    ],
+    "rs2_destination_row": [
+     0,
+     16383,
+     1,
+     "rs2",
+     "destination_row",
+     0
+    ],
+    "rs2_destination_garbage": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_garbage",
+     14
+    ],
+    "rs2_destination_norm_command": [
+     0,
+     7,
+     1,
+     "rs2",
+     "destination_norm_command",
+     26
+    ],
+    "rs2_destination_read_full": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_read_full",
+     29
+    ],
+    "rs2_destination_accumulate": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_accumulate",
+     30
+    ],
+    "rs2_destination_is_accumulator": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_is_accumulator",
+     31
+    ],
+    "rs2_destination_columns": [
+     0,
+     127,
+     1,
+     "rs2",
+     "destination_columns",
+     32
+    ],
+    "rs2_destination_rows": [
+     0,
+     31,
+     1,
+     "rs2",
+     "destination_rows",
+     48
+    ]
+   },
+   "match": 67108987,
+   "shadow": []
+  },
+  "mvin3": {
+   "mode": "MVIN3",
+   "payload": "move_in",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_host_address": [
+     0,
+     18446744073709551615,
+     1,
+     "rs1",
+     "host_address",
+     0
+    ],
+    "rs2_destination_row": [
+     0,
+     16383,
+     1,
+     "rs2",
+     "destination_row",
+     0
+    ],
+    "rs2_destination_garbage": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_garbage",
+     14
+    ],
+    "rs2_destination_norm_command": [
+     0,
+     7,
+     1,
+     "rs2",
+     "destination_norm_command",
+     26
+    ],
+    "rs2_destination_read_full": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_read_full",
+     29
+    ],
+    "rs2_destination_accumulate": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_accumulate",
+     30
+    ],
+    "rs2_destination_is_accumulator": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_is_accumulator",
+     31
+    ],
+    "rs2_destination_columns": [
+     0,
+     127,
+     1,
+     "rs2",
+     "destination_columns",
+     32
+    ],
+    "rs2_destination_rows": [
+     0,
+     31,
+     1,
+     "rs2",
+     "destination_rows",
+     48
+    ]
+   },
+   "match": 469762171,
+   "shadow": []
+  },
+  "mvout": {
+   "mode": "MVOUT",
+   "payload": "mvout",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_host_address": [
+     0,
+     18446744073709551615,
+     1,
+     "rs1",
+     "host_address",
+     0
+    ],
+    "rs2_source_row": [
+     0,
+     16383,
+     1,
+     "rs2",
+     "source_row",
+     0
+    ],
+    "rs2_source_garbage": [
+     0,
+     1,
+     1,
+     "rs2",
+     "source_garbage",
+     14
+    ],
+    "rs2_source_norm_command": [
+     0,
+     7,
+     1,
+     "rs2",
+     "source_norm_command",
+     26
+    ],
+    "rs2_source_read_full": [
+     0,
+     1,
+     1,
+     "rs2",
+     "source_read_full",
+     29
+    ],
+    "rs2_source_accumulate": [
+     0,
+     1,
+     1,
+     "rs2",
+     "source_accumulate",
+     30
+    ],
+    "rs2_source_is_accumulator": [
+     0,
+     1,
+     1,
+     "rs2",
+     "source_is_accumulator",
+     31
+    ],
+    "rs2_source_columns": [
+     0,
+     127,
+     1,
+     "rs2",
+     "source_columns",
+     32
+    ],
+    "rs2_source_rows": [
+     0,
+     31,
+     1,
+     "rs2",
+     "source_rows",
+     48
+    ]
+   },
+   "match": 100663419,
+   "shadow": []
+  },
+  "store_spad": {
+   "mode": "STORE_SPAD",
+   "payload": "store_spad",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_destination_row": [
+     0,
+     16383,
+     1,
+     "rs1",
+     "destination_row",
+     0
+    ],
+    "rs1_destination_garbage": [
+     0,
+     1,
+     1,
+     "rs1",
+     "destination_garbage",
+     14
+    ],
+    "rs1_destination_norm_command": [
+     0,
+     7,
+     1,
+     "rs1",
+     "destination_norm_command",
+     26
+    ],
+    "rs1_destination_read_full": [
+     0,
+     1,
+     1,
+     "rs1",
+     "destination_read_full",
+     29
+    ],
+    "rs1_destination_accumulate": [
+     0,
+     1,
+     1,
+     "rs1",
+     "destination_accumulate",
+     30
+    ],
+    "rs1_destination_is_accumulator": [
+     0,
+     1,
+     1,
+     "rs1",
+     "destination_is_accumulator",
+     31
+    ],
+    "rs1_stride": [
+     0,
+     4294967295,
+     1,
+     "rs1",
+     "stride",
+     32
+    ],
+    "rs2_source_row": [
+     0,
+     16383,
+     1,
+     "rs2",
+     "source_row",
+     0
+    ],
+    "rs2_source_garbage": [
+     0,
+     1,
+     1,
+     "rs2",
+     "source_garbage",
+     14
+    ],
+    "rs2_source_norm_command": [
+     0,
+     7,
+     1,
+     "rs2",
+     "source_norm_command",
+     26
+    ],
+    "rs2_source_read_full": [
+     0,
+     1,
+     1,
+     "rs2",
+     "source_read_full",
+     29
+    ],
+    "rs2_source_accumulate": [
+     0,
+     1,
+     1,
+     "rs2",
+     "source_accumulate",
+     30
+    ],
+    "rs2_source_is_accumulator": [
+     0,
+     1,
+     1,
+     "rs2",
+     "source_is_accumulator",
+     31
+    ],
+    "rs2_source_columns": [
+     0,
+     127,
+     1,
+     "rs2",
+     "source_columns",
+     32
+    ],
+    "rs2_source_rows": [
+     0,
+     31,
+     1,
+     "rs2",
+     "source_rows",
+     48
+    ]
+   },
+   "match": 771752059,
+   "shadow": []
+  },
+  "compute_preloaded": {
+   "mode": "COMPUTE_PRELOADED",
+   "payload": "compute",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_a_row": [
+     0,
+     16383,
+     1,
+     "rs1",
+     "a_row",
+     0
+    ],
+    "rs1_a_garbage": [
+     0,
+     1,
+     1,
+     "rs1",
+     "a_garbage",
+     14
+    ],
+    "rs1_a_norm_command": [
+     0,
+     7,
+     1,
+     "rs1",
+     "a_norm_command",
+     26
+    ],
+    "rs1_a_read_full": [
+     0,
+     1,
+     1,
+     "rs1",
+     "a_read_full",
+     29
+    ],
+    "rs1_a_accumulate": [
+     0,
+     1,
+     1,
+     "rs1",
+     "a_accumulate",
+     30
+    ],
+    "rs1_a_is_accumulator": [
+     0,
+     1,
+     1,
+     "rs1",
+     "a_is_accumulator",
+     31
+    ],
+    "rs1_a_columns": [
+     0,
+     16,
+     1,
+     "rs1",
+     "a_columns",
+     32
+    ],
+    "rs1_a_rows": [
+     0,
+     16,
+     1,
+     "rs1",
+     "a_rows",
+     48
+    ],
+    "rs2_b_row": [
+     0,
+     16383,
+     1,
+     "rs2",
+     "b_row",
+     0
+    ],
+    "rs2_b_garbage": [
+     0,
+     1,
+     1,
+     "rs2",
+     "b_garbage",
+     14
+    ],
+    "rs2_b_norm_command": [
+     0,
+     7,
+     1,
+     "rs2",
+     "b_norm_command",
+     26
+    ],
+    "rs2_b_read_full": [
+     0,
+     1,
+     1,
+     "rs2",
+     "b_read_full",
+     29
+    ],
+    "rs2_b_accumulate": [
+     0,
+     1,
+     1,
+     "rs2",
+     "b_accumulate",
+     30
+    ],
+    "rs2_b_is_accumulator": [
+     0,
+     1,
+     1,
+     "rs2",
+     "b_is_accumulator",
+     31
+    ],
+    "rs2_b_columns": [
+     0,
+     16,
+     1,
+     "rs2",
+     "b_columns",
+     32
+    ],
+    "rs2_b_rows": [
+     0,
+     16,
+     1,
+     "rs2",
+     "b_rows",
+     48
+    ]
+   },
+   "match": 134217851,
+   "shadow": []
+  },
+  "compute_accumulate": {
+   "mode": "COMPUTE_ACCUMULATE",
+   "payload": "compute_accumulate",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_a_row": [
+     0,
+     16383,
+     1,
+     "rs1",
+     "a_row",
+     0
+    ],
+    "rs1_a_garbage": [
+     0,
+     1,
+     1,
+     "rs1",
+     "a_garbage",
+     14
+    ],
+    "rs1_a_norm_command": [
+     0,
+     7,
+     1,
+     "rs1",
+     "a_norm_command",
+     26
+    ],
+    "rs1_a_read_full": [
+     0,
+     1,
+     1,
+     "rs1",
+     "a_read_full",
+     29
+    ],
+    "rs1_a_accumulate": [
+     0,
+     1,
+     1,
+     "rs1",
+     "a_accumulate",
+     30
+    ],
+    "rs1_a_is_accumulator": [
+     0,
+     1,
+     1,
+     "rs1",
+     "a_is_accumulator",
+     31
+    ],
+    "rs1_a_columns": [
+     0,
+     16,
+     1,
+     "rs1",
+     "a_columns",
+     32
+    ],
+    "rs1_a_rows": [
+     0,
+     16,
+     1,
+     "rs1",
+     "a_rows",
+     48
+    ],
+    "rs2_b_row": [
+     0,
+     16383,
+     1,
+     "rs2",
+     "b_row",
+     0
+    ],
+    "rs2_b_garbage": [
+     0,
+     1,
+     1,
+     "rs2",
+     "b_garbage",
+     14
+    ],
+    "rs2_b_norm_command": [
+     0,
+     7,
+     1,
+     "rs2",
+     "b_norm_command",
+     26
+    ],
+    "rs2_b_read_full": [
+     0,
+     1,
+     1,
+     "rs2",
+     "b_read_full",
+     29
+    ],
+    "rs2_b_accumulate": [
+     0,
+     1,
+     1,
+     "rs2",
+     "b_accumulate",
+     30
+    ],
+    "rs2_b_is_accumulator": [
+     0,
+     1,
+     1,
+     "rs2",
+     "b_is_accumulator",
+     31
+    ],
+    "rs2_b_columns": [
+     0,
+     16,
+     1,
+     "rs2",
+     "b_columns",
+     32
+    ],
+    "rs2_b_rows": [
+     0,
+     16,
+     1,
+     "rs2",
+     "b_rows",
+     48
+    ]
+   },
+   "match": 167772283,
+   "shadow": []
+  },
+  "preload": {
+   "mode": "PRELOAD",
+   "payload": "preload",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_preload_row": [
+     0,
+     16383,
+     1,
+     "rs1",
+     "preload_row",
+     0
+    ],
+    "rs1_preload_garbage": [
+     0,
+     1,
+     1,
+     "rs1",
+     "preload_garbage",
+     14
+    ],
+    "rs1_preload_norm_command": [
+     0,
+     7,
+     1,
+     "rs1",
+     "preload_norm_command",
+     26
+    ],
+    "rs1_preload_read_full": [
+     0,
+     1,
+     1,
+     "rs1",
+     "preload_read_full",
+     29
+    ],
+    "rs1_preload_accumulate": [
+     0,
+     1,
+     1,
+     "rs1",
+     "preload_accumulate",
+     30
+    ],
+    "rs1_preload_is_accumulator": [
+     0,
+     1,
+     1,
+     "rs1",
+     "preload_is_accumulator",
+     31
+    ],
+    "rs1_preload_columns": [
+     0,
+     16,
+     1,
+     "rs1",
+     "preload_columns",
+     32
+    ],
+    "rs1_preload_rows": [
+     0,
+     16,
+     1,
+     "rs1",
+     "preload_rows",
+     48
+    ],
+    "rs2_destination_row": [
+     0,
+     16383,
+     1,
+     "rs2",
+     "destination_row",
+     0
+    ],
+    "rs2_destination_garbage": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_garbage",
+     14
+    ],
+    "rs2_destination_norm_command": [
+     0,
+     7,
+     1,
+     "rs2",
+     "destination_norm_command",
+     26
+    ],
+    "rs2_destination_read_full": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_read_full",
+     29
+    ],
+    "rs2_destination_accumulate": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_accumulate",
+     30
+    ],
+    "rs2_destination_is_accumulator": [
+     0,
+     1,
+     1,
+     "rs2",
+     "destination_is_accumulator",
+     31
+    ],
+    "rs2_destination_columns": [
+     0,
+     16,
+     1,
+     "rs2",
+     "destination_columns",
+     32
+    ],
+    "rs2_destination_rows": [
+     0,
+     16,
+     1,
+     "rs2",
+     "destination_rows",
+     48
+    ]
+   },
+   "match": 201326715,
+   "shadow": []
+  },
+  "loop_ws": {
+   "mode": "LOOP_WS",
+   "payload": "loop_ws",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_accumulate": [
+     0,
+     1,
+     1,
+     "rs1",
+     "accumulate",
+     0
+    ],
+    "rs1_full_c": [
+     0,
+     1,
+     1,
+     "rs1",
+     "full_c",
+     1
+    ],
+    "rs1_low_d": [
+     0,
+     1,
+     1,
+     "rs1",
+     "low_d",
+     2
+    ],
+    "rs1_activation": [
+     0,
+     7,
+     1,
+     "rs1",
+     "activation",
+     8
+    ],
+    "rs1_b_scratchpad": [
+     0,
+     3,
+     1,
+     "rs1",
+     "b_scratchpad",
+     16
+    ],
+    "rs1_a_scratchpad": [
+     0,
+     3,
+     1,
+     "rs1",
+     "a_scratchpad",
+     18
+    ],
+    "rs2_transpose_a": [
+     0,
+     1,
+     1,
+     "rs2",
+     "transpose_a",
+     0
+    ],
+    "rs2_transpose_b": [
+     0,
+     1,
+     1,
+     "rs2",
+     "transpose_b",
+     1
+    ],
+    "rs2_residual_add": [
+     0,
+     1,
+     1,
+     "rs2",
+     "residual_add",
+     2
+    ],
+    "rs2_skip_load_a": [
+     0,
+     1,
+     1,
+     "rs2",
+     "skip_load_a",
+     3
+    ],
+    "rs2_skip_load_b": [
+     0,
+     1,
+     1,
+     "rs2",
+     "skip_load_b",
+     4
+    ],
+    "rs2_skip_load_d": [
+     0,
+     1,
+     1,
+     "rs2",
+     "skip_load_d",
+     5
+    ],
+    "rs2_skip_execute": [
+     0,
+     1,
+     1,
+     "rs2",
+     "skip_execute",
+     6
+    ],
+    "rs2_skip_store": [
+     0,
+     1,
+     1,
+     "rs2",
+     "skip_store",
+     7
+    ],
+    "rs2_advance_accumulator": [
+     0,
+     1,
+     1,
+     "rs2",
+     "advance_accumulator",
+     8
+    ],
+    "rs2_scratchpad_only": [
+     0,
+     1,
+     1,
+     "rs2",
+     "scratchpad_only",
+     9
+    ],
+    "rs2_c_scratchpad_address": [
+     0,
+     4294967295,
+     1,
+     "rs2",
+     "c_scratchpad_address",
+     32
+    ]
+   },
+   "match": 268435579,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_ws_config_bounds": {
+   "mode": "LOOP_WS_CONFIG_BOUNDS",
+   "payload": "loop_ws_config_bounds",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_pad_i": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "pad_i",
+     0
+    ],
+    "rs1_pad_j": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "pad_j",
+     16
+    ],
+    "rs1_pad_k": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "pad_k",
+     32
+    ],
+    "rs2_max_i": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "max_i",
+     0
+    ],
+    "rs2_max_j": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "max_j",
+     16
+    ],
+    "rs2_max_k": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "max_k",
+     32
+    ]
+   },
+   "match": 301990011,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_ws_config_addrs_ab": {
+   "mode": "LOOP_WS_CONFIG_ADDRS_AB",
+   "payload": "loop_ws_config_addrs_ab",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_a_address": [
+     0,
+     18446744073709551615,
+     1,
+     "rs1",
+     "a_address",
+     0
+    ],
+    "rs2_b_address": [
+     0,
+     18446744073709551615,
+     1,
+     "rs2",
+     "b_address",
+     0
+    ]
+   },
+   "match": 335544443,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_ws_config_addrs_dc": {
+   "mode": "LOOP_WS_CONFIG_ADDRS_DC",
+   "payload": "loop_ws_config_addrs_dc",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_d_address": [
+     0,
+     18446744073709551615,
+     1,
+     "rs1",
+     "d_address",
+     0
+    ],
+    "rs2_c_address": [
+     0,
+     18446744073709551615,
+     1,
+     "rs2",
+     "c_address",
+     0
+    ]
+   },
+   "match": 369098875,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_ws_config_strides_ab": {
+   "mode": "LOOP_WS_CONFIG_STRIDES_AB",
+   "payload": "loop_ws_config_strides_ab",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_a_stride": [
+     0,
+     18446744073709551615,
+     1,
+     "rs1",
+     "a_stride",
+     0
+    ],
+    "rs2_b_stride": [
+     0,
+     18446744073709551615,
+     1,
+     "rs2",
+     "b_stride",
+     0
+    ]
+   },
+   "match": 402653307,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_ws_config_strides_dc": {
+   "mode": "LOOP_WS_CONFIG_STRIDES_DC",
+   "payload": "loop_ws_config_strides_dc",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_d_stride": [
+     0,
+     18446744073709551615,
+     1,
+     "rs1",
+     "d_stride",
+     0
+    ],
+    "rs2_c_stride": [
+     0,
+     18446744073709551615,
+     1,
+     "rs2",
+     "c_stride",
+     0
+    ]
+   },
+   "match": 436207739,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_ws_config_spad_ab": {
+   "mode": "LOOP_WS_CONFIG_SPAD_AB",
+   "payload": "loop_ws_config_spad_ab",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_a_start": [
+     0,
+     16383,
+     1,
+     "rs1",
+     "a_start",
+     0
+    ],
+    "rs2_b_end": [
+     0,
+     32767,
+     1,
+     "rs2",
+     "b_end",
+     0
+    ]
+   },
+   "match": 805306491,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_ws_config_spad_c": {
+   "mode": "LOOP_WS_CONFIG_SPAD_C",
+   "payload": "loop_ws_config_spad_c",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ]
+   },
+   "match": 838860923,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_conv_ws": {
+   "mode": "LOOP_CONV_WS",
+   "payload": "loop_conv_ws",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_no_bias": [
+     0,
+     1,
+     1,
+     "rs1",
+     "no_bias",
+     0
+    ],
+    "rs1_rotate_weights": [
+     0,
+     1,
+     1,
+     "rs1",
+     "rotate_weights",
+     1
+    ],
+    "rs1_transpose_output_1203": [
+     0,
+     1,
+     1,
+     "rs1",
+     "transpose_output_1203",
+     2
+    ],
+    "rs1_transpose_weight_1203": [
+     0,
+     1,
+     1,
+     "rs1",
+     "transpose_weight_1203",
+     3
+    ],
+    "rs1_transpose_weight_0132": [
+     0,
+     1,
+     1,
+     "rs1",
+     "transpose_weight_0132",
+     4
+    ],
+    "rs1_transpose_input_3120": [
+     0,
+     1,
+     1,
+     "rs1",
+     "transpose_input_3120",
+     5
+    ],
+    "rs1_depthwise": [
+     0,
+     1,
+     1,
+     "rs1",
+     "depthwise",
+     6
+    ],
+    "rs1_max_pixels_per_row": [
+     0,
+     255,
+     1,
+     "rs1",
+     "max_pixels_per_row",
+     8
+    ],
+    "rs1_b_scratchpad": [
+     0,
+     3,
+     1,
+     "rs1",
+     "b_scratchpad",
+     16
+    ],
+    "rs1_a_scratchpad": [
+     0,
+     3,
+     1,
+     "rs1",
+     "a_scratchpad",
+     18
+    ],
+    "rs2_no_pool": [
+     0,
+     1,
+     1,
+     "rs2",
+     "no_pool",
+     0
+    ],
+    "rs2_downsample": [
+     0,
+     1,
+     1,
+     "rs2",
+     "downsample",
+     1
+    ],
+    "rs2_input_dilated": [
+     0,
+     1,
+     1,
+     "rs2",
+     "input_dilated",
+     2
+    ],
+    "rs2_activation": [
+     0,
+     3,
+     1,
+     "rs2",
+     "activation",
+     3
+    ]
+   },
+   "match": 503316603,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_conv_ws_config_1": {
+   "mode": "LOOP_CONV_WS_CONFIG_1",
+   "payload": "loop_conv_ws_config_1",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_batch": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "batch",
+     0
+    ],
+    "rs1_input_rows": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "input_rows",
+     16
+    ],
+    "rs1_input_channels": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "input_channels",
+     32
+    ],
+    "rs1_output_channels": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "output_channels",
+     48
+    ],
+    "rs2_output_rows": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "output_rows",
+     0
+    ],
+    "rs2_pool_output_rows": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "pool_output_rows",
+     16
+    ],
+    "rs2_output_columns": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "output_columns",
+     32
+    ],
+    "rs2_stride": [
+     0,
+     255,
+     1,
+     "rs2",
+     "stride",
+     48
+    ],
+    "rs2_padding": [
+     0,
+     255,
+     1,
+     "rs2",
+     "padding",
+     56
+    ]
+   },
+   "match": 536871035,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_conv_ws_config_2": {
+   "mode": "LOOP_CONV_WS_CONFIG_2",
+   "payload": "loop_conv_ws_config_2",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_pool_padding": [
+     0,
+     255,
+     1,
+     "rs1",
+     "pool_padding",
+     0
+    ],
+    "rs1_pool_stride": [
+     0,
+     255,
+     1,
+     "rs1",
+     "pool_stride",
+     8
+    ],
+    "rs1_pool_size": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "pool_size",
+     16
+    ],
+    "rs1_pool_output_columns": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "pool_output_columns",
+     32
+    ],
+    "rs1_kernel_dim": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "kernel_dim",
+     48
+    ],
+    "rs2_channels": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "channels",
+     0
+    ],
+    "rs2_columns": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "columns",
+     16
+    ],
+    "rs2_rows": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "rows",
+     32
+    ],
+    "rs2_batches": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "batches",
+     48
+    ]
+   },
+   "match": 570425467,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_conv_ws_config_3": {
+   "mode": "LOOP_CONV_WS_CONFIG_3",
+   "payload": "loop_conv_ws_config_3",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_left_padding": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "left_padding",
+     0
+    ],
+    "rs1_kernel_channels": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "kernel_channels",
+     16
+    ],
+    "rs1_kernel_columns": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "kernel_columns",
+     32
+    ],
+    "rs1_kernel_rows": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "kernel_rows",
+     48
+    ],
+    "rs2_input_columns": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "input_columns",
+     0
+    ],
+    "rs2_pool_left_padding": [
+     0,
+     255,
+     1,
+     "rs2",
+     "pool_left_padding",
+     16
+    ],
+    "rs2_down_padding": [
+     0,
+     255,
+     1,
+     "rs2",
+     "down_padding",
+     24
+    ],
+    "rs2_up_padding": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "up_padding",
+     32
+    ],
+    "rs2_right_padding": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "right_padding",
+     48
+    ]
+   },
+   "match": 603979899,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_conv_ws_config_4": {
+   "mode": "LOOP_CONV_WS_CONFIG_4",
+   "payload": "loop_conv_ws_config_4",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_kernel_dilation": [
+     0,
+     1023,
+     1,
+     "rs1",
+     "kernel_dilation",
+     0
+    ],
+    "rs1_pool_down_padding": [
+     0,
+     2047,
+     1,
+     "rs1",
+     "pool_down_padding",
+     10
+    ],
+    "rs1_pool_up_padding": [
+     0,
+     2047,
+     1,
+     "rs1",
+     "pool_up_padding",
+     21
+    ],
+    "rs1_pool_right_padding": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "pool_right_padding",
+     32
+    ],
+    "rs1_output_rows": [
+     0,
+     65535,
+     1,
+     "rs1",
+     "output_rows",
+     48
+    ],
+    "rs2_output_columns": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "output_columns",
+     0
+    ],
+    "rs2_output_stride": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "output_stride",
+     16
+    ],
+    "rs2_weight_stride": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "weight_stride",
+     32
+    ],
+    "rs2_input_stride": [
+     0,
+     65535,
+     1,
+     "rs2",
+     "input_stride",
+     48
+    ]
+   },
+   "match": 637534331,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_conv_ws_config_5": {
+   "mode": "LOOP_CONV_WS_CONFIG_5",
+   "payload": "loop_conv_ws_config_5",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_weight_address": [
+     0,
+     18446744073709551615,
+     1,
+     "rs1",
+     "weight_address",
+     0
+    ],
+    "rs2_output_address": [
+     0,
+     18446744073709551615,
+     1,
+     "rs2",
+     "output_address",
+     0
+    ]
+   },
+   "match": 671088763,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "loop_conv_ws_config_6": {
+   "mode": "LOOP_CONV_WS_CONFIG_6",
+   "payload": "loop_conv_ws_config_6",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_bias_address": [
+     0,
+     18446744073709551615,
+     1,
+     "rs1",
+     "bias_address",
+     0
+    ],
+    "rs2_input_address": [
+     0,
+     18446744073709551615,
+     1,
+     "rs2",
+     "input_address",
+     0
+    ]
+   },
+   "match": 704643195,
+   "shadow": [],
+   "compiler_use": {
+    "policy": "forbidden",
+    "reason": "LOOP_WS and LOOP_CONV_WS hand tiling, local addressing and command order to the accelerator's own loop unrollers, which then issue MVIN, PRELOAD, COMPUTE and MVOUT commands no compiler planned or checked. A compiler for this design issues those commands itself. The loop instructions and their configuration commands stay in the ISA so programs that use them can be recognized."
+   }
+  },
+  "flush": {
+   "mode": "FLUSH",
+   "payload": "flush",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_skip": [
+     0,
+     1,
+     1,
+     "rs1",
+     "skip",
+     0
+    ]
+   },
+   "match": 234881147,
+   "shadow": []
+  },
+  "clkgate_en": {
+   "mode": "CLKGATE_EN",
+   "payload": "clkgate_en",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_enable": [
+     0,
+     1,
+     1,
+     "rs1",
+     "enable",
+     0
+    ]
+   },
+   "match": 738197627,
+   "shadow": []
+  },
+  "counter_op": {
+   "mode": "COUNTER_OP",
+   "payload": "counter_op",
+   "attributes": {
+    "word_rd": [
+     0,
+     31,
+     1,
+     "word",
+     "rd",
+     7
+    ],
+    "word_xs2": [
+     0,
+     1,
+     1,
+     "word",
+     "xs2",
+     12
+    ],
+    "word_xs1": [
+     0,
+     1,
+     1,
+     "word",
+     "xs1",
+     13
+    ],
+    "word_xd": [
+     0,
+     1,
+     1,
+     "word",
+     "xd",
+     14
+    ],
+    "word_rs1": [
+     0,
+     31,
+     1,
+     "word",
+     "rs1",
+     15
+    ],
+    "word_rs2": [
+     0,
+     31,
+     1,
+     "word",
+     "rs2",
+     20
+    ],
+    "rs1_reset_counters": [
+     0,
+     1,
+     1,
+     "rs1",
+     "reset_counters",
+     0
+    ],
+    "rs1_reset_snapshot": [
+     0,
+     1,
+     1,
+     "rs1",
+     "reset_snapshot",
+     1
+    ],
+    "rs1_snapshot": [
+     0,
+     1,
+     1,
+     "rs1",
+     "snapshot",
+     2
+    ],
+    "rs1_configure": [
+     0,
+     1,
+     1,
+     "rs1",
+     "configure",
+     3
+    ],
+    "rs1_index": [
+     0,
+     7,
+     1,
+     "rs1",
+     "index",
+     4
+    ],
+    "rs1_event": [
+     0,
+     63,
+     1,
+     "rs1",
+     "event",
+     12
+    ],
+    "rs1_external": [
+     0,
+     1,
+     1,
+     "rs1",
+     "external",
+     31
+    ]
+   },
+   "match": 4227858555,
+   "shadow": []
+  }
+ }
+}

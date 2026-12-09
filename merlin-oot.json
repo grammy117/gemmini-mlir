@@ -1,0 +1,62 @@
+{
+  "schema": "merlin.oot",
+  "target": "gemmini",
+  "kind": "compiler",
+  "flavor": "xdsl",
+  "input": "merlin_iface",
+  "dialects": [
+    {
+      "level": "tile",
+      "name": "gemmini_tile",
+      "path": "dialect/tile",
+      "summary": "Typed tile computations with executable semantics derived from the design contract."
+    },
+    {
+      "level": "isa",
+      "name": "gemmini_isa",
+      "path": "dialect/isa",
+      "summary": "Instruction encodings, operand constraints and verifier rules derived from isa.py."
+    }
+  ],
+  "conversions": [
+    {
+      "from": "input",
+      "to": "tile",
+      "path": "conversion/input_to_tile",
+      "pass": "convert-input-to-gemmini-tile"
+    },
+    {
+      "from": "tile",
+      "to": "isa",
+      "path": "conversion/tile_to_isa",
+      "pass": "lower-gemmini-tile-to-gemmini-isa"
+    },
+    {
+      "from": "isa",
+      "to": "llvm",
+      "path": "conversion/isa_to_llvm",
+      "pass": "convert-gemmini-isa-to-llvm"
+    }
+  ],
+  "target_pipeline": "dialect/transforms/pipeline.json",
+  "compiler": {
+    "build": [],
+    "compile": [
+      "{python}",
+      "tools/compile.py",
+      "{input}",
+      "--out",
+      "{out}",
+      "--context",
+      "{context}"
+    ]
+  },
+  "accepts": [
+    "dispatch",
+    "dispatch_bias",
+    "dispatch_tile"
+  ],
+  "tile_mappings": [
+    "matmul"
+  ]
+}

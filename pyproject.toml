@@ -1,0 +1,24 @@
+[project]
+name = "gemmini-mlir"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["xdsl"]
+
+[tool.setuptools]
+packages = ["gemmini_mlir", "gemmini_mlir.dialect", "gemmini_mlir.conversion", "gemmini_mlir.global_opt", "gemmini_mlir.dialect.tile", "gemmini_mlir.dialect.isa", "gemmini_mlir.conversion.input_to_tile", "gemmini_mlir.conversion.tile_to_isa", "gemmini_mlir.conversion.isa_to_llvm", "gemmini_mlir.dialect.transforms", "gemmini_mlir.dialect.transforms.passes"]
+
+[tool.setuptools.package-dir]
+"gemmini_mlir" = "tools/package"
+"gemmini_mlir.dialect" = "dialect"
+"gemmini_mlir.conversion" = "conversion"
+"gemmini_mlir.global_opt" = "global-opt"
+"gemmini_mlir.dialect.tile" = "dialect/tile"
+"gemmini_mlir.dialect.isa" = "dialect/isa"
+"gemmini_mlir.conversion.input_to_tile" = "conversion/input_to_tile"
+"gemmini_mlir.conversion.tile_to_isa" = "conversion/tile_to_isa"
+"gemmini_mlir.conversion.isa_to_llvm" = "conversion/isa_to_llvm"
+"gemmini_mlir.dialect.transforms" = "dialect/transforms"
+"gemmini_mlir.dialect.transforms.passes" = "dialect/transforms/passes"
+
+[tool.setuptools.package-data]
+"gemmini_mlir.dialect.isa" = ["machine.json"]

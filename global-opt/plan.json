@@ -1,0 +1,12 @@
+{
+  "schema": "merlin.plan",
+  "transforms": [],
+  "placement": {
+    "prefer": "largest",
+    "automatic": {
+      "priority": "device_first",
+      "unmatched": "default"
+    }
+  },
+  "why": "scaffold default: no library transforms; each site takes its largest legal region"
+}
